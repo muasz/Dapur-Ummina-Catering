@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tumpeng &amp; Ingkung — Dapur Ummina Catering Yogyakarta &amp; Kulon Progo</title>
+  <link
+    rel="icon"
+    type="image/png"
+    href="assets/images/logo-baru.png"
+  />
+  <meta
+    name="description"
+    content="Pilihan Menu Tumpeng & Ingkung Dapur Ummina Catering — untuk tasyakuran, ulang tahun, peresmian, dan acara instansi di Yogyakarta & Kulon Progo."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Oswald:wght@600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html#beranda" class="brand">
+        <img
+          src="assets/images/logo-dapur-ummina.png"
+          alt="Dapur Ummina Catering"
+          class="brand__logo"
+        />
+      </a>
+
+      <nav class="nav" id="navMenu" aria-label="Navigasi utama">
+        <a href="index.html#beranda" class="nav__link">Home</a>
+        <a href="profile.html" class="nav__link">Profile</a>
+        <div class="nav-dropdown" id="navDropdown">
+          <a
+            href="menu-nasi-box.html"
+            class="nav__link nav__link--active nav-dropdown__toggle"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Nasi Box <span aria-hidden="true">▾</span>
+          </a>
+          <div class="nav-dropdown__menu" role="menu">
+            <a href="menu-nasi-box.html" class="nav-dropdown__item" role="menuitem">
+              Menu Nasi Box &amp; Harian
+            </a>
+            <a href="menu-snack-box.html" class="nav-dropdown__item" role="menuitem">
+              Menu Snack Box
+            </a>
+            <a href="menu-tumpeng.html" class="nav-dropdown__item nav-dropdown__item--active" role="menuitem">
+              Tumpeng &amp; Ingkung
+            </a>
+            <a href="menu-hantaran.html" class="nav-dropdown__item" role="menuitem">
+              Hantaran &amp; Ater-Ater
+            </a>
+          </div>
+        </div>
+        <a href="paket-catering.html" class="nav__link">Paket Catering</a>
+        <a href="galeri.html" class="nav__link">Galeri</a>
+        <a href="kontak.html" class="nav__link">Kontak</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a
+          href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20tanya%20menu%20dan%20pricelist%20Tumpeng%20%26%20Ingkung."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--gold btn--sm nav__cta"
+        >
+          Tanya Menu
+        </a>
+
+        <button
+          class="hamburger"
+          id="hamburgerBtn"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Menu Hero Banner -->
+    <section class="menu-page-hero">
+      <div class="container">
+        <div class="breadcrumb-inline">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">&raquo;</span>
+          <span>Tumpeng &amp; Ingkung</span>
+        </div>
+
+        <div class="menu-page-hero__grid">
+          <div class="menu-page-hero__content">
+            <h1>Tumpeng &amp; Ingkung Tradisional untuk Tasyakuran</h1>
+            <p>
+              Sajian tumpeng nasi kuning, tumpeng nasi liwet, hingga ingkung ayam utuh berbumbu
+              meresap khas rumahan untuk momen tasyakuran, ulang tahun, peresmian kantor,
+              maupun acara adat di Yogyakarta dan Kulon Progo.
+            </p>
+          </div>
+
+          <div class="menu-page-hero__visual">
+            <div class="menu-hero-badge-card">
+              <div class="menu-hero-badge-card__text">
+                <span class="mh-dark">TUMPENG</span>
+                <span class="mh-gold">DAPUR UMMINA</span>
+                <span class="mh-script">Sajian Spesial</span>
+              </div>
+              <img
+                src="assets/images/menu-tumpeng.jpg"
+                alt="Tumpeng dan Ingkung Dapur Ummina"
+                class="menu-hero-badge-card__img"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pilihan Menu Tumpeng & Ingkung Grid -->
+    <section class="menu-packages-section">
+      <div class="container">
+        <div class="menu-packages-header">
+          <div class="intro-kicker">
+            <span class="intro-kicker__line" aria-hidden="true"></span>
+            <span>MENU TERSEDIA</span>
+          </div>
+          <h2>Pilihan Tumpeng &amp; Ingkung</h2>
+        </div>
+
+        <div class="paket-grid">
+          <article class="paket-card">
+            <h3>TUMPENG KUNING 10–15 PORSI</h3>
+            <span class="paket-card__subtitle">Menu Paket :</span>
+            <ul class="paket-card__list">
+              <li>Nasi Kuning Gurih Bentuk Kerucut</li>
+              <li>Ayam Goreng Lengkuas / Ayam Bakar</li>
+              <li>Perkedel Kentang &amp; Telur Balado</li>
+              <li>Mie Goreng &amp; Orek Tempe Kering</li>
+              <li>Urap Sayur, Sambal &amp; Hiasan Tampah</li>
+            </ul>
+            <a
+              href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20tanya%20pricelist%20Tumpeng%20Kuning%2010-15%20porsi."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--sm btn--full"
+            >
+              Tanya Harga via WA
+            </a>
+          </article>
+
+          <article class="paket-card">
+            <h3>TUMPENG BESAR 20–30 PORSI</h3>
+            <span class="paket-card__subtitle">Menu Paket :</span>
+            <ul class="paket-card__list">
+              <li>Nasi Kuning / Nasi Liwet Porsi Besar</li>
+              <li>Ayam Kampung / Ingkung Suwir</li>
+              <li>Sambal Goreng Kentang Ati</li>
+              <li>Telur Balado, Perkedel, &amp; Mie Goreng</li>
+              <li>Urap Sayur, Kerupuk &amp; Dekorasi Cantik</li>
+            </ul>
+            <a
+              href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20tanya%20pricelist%20Tumpeng%20Besar%2020-30%20porsi."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--sm btn--full"
+            >
+              Tanya Harga via WA
+            </a>
+          </article>
+
+          <article class="paket-card">
+            <h3>PAKET INGKUNG AYAM</h3>
+            <span class="paket-card__subtitle">Menu Paket :</span>
+            <ul class="paket-card__list">
+              <li>1 Ekor Ayam Ingkung Utuh (Kampung/Negeri)</li>
+              <li>Nasi Gurih / Uduk Harum</li>
+              <li>Gudangan / Urap Sayur Segar</li>
+              <li>Sambal Goreng &amp; Lalapan</li>
+              <li>Cocok untuk Kenduri &amp; Syukuran</li>
+            </ul>
+            <a
+              href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20tanya%20pricelist%20Paket%20Ingkung%20Ayam."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--sm btn--full"
+            >
+              Tanya Harga via WA
+            </a>
+          </article>
+
+          <article class="paket-card">
+            <h3>TUMPENG MINI / CUSTOM</h3>
+            <span class="paket-card__subtitle">Menu Paket :</span>
+            <ul class="paket-card__list">
+              <li>Tumpeng Mini Kemasan Box / Mika</li>
+              <li>Nasi Kuning / Uduk + Lauk Lengkap</li>
+              <li>Bisa Request Kartu Ucapan Acara</li>
+              <li>Praktis untuk Ulang Tahun &amp; Instansi</li>
+              <li>Porsi &amp; Menu Menyesuaikan Bujet</li>
+            </ul>
+            <a
+              href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20konsultasi%20Tumpeng%20Mini%20atau%20Custom."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--sm btn--full"
+            >
+              Konsultasi via WA
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <div class="brand brand--footer">
+          <img
+            src="assets/images/logo-dapur-ummina.png"
+            alt="Dapur Ummina Catering"
+            class="brand__logo brand__logo--footer"
+          />
+        </div>
+        <p>
+          Layanan katering dan masakan rumahan di area Yogyakarta (Sleman/Depok &amp; Kulon Progo)
+          untuk nasi box, snack box, tumpeng, hantaran, dan prasmanan.
+        </p>
+      </div>
+
+      <div class="footer__links">
+        <h4>Navigasi</h4>
+        <a href="index.html#beranda">Beranda</a>
+        <a href="profile.html">Profile</a>
+        <a href="menu-nasi-box.html">Menu Nasi Box</a>
+        <a href="index.html#pesan">Hubungi &amp; Pesan</a>
+      </div>
+
+      <div class="footer__links">
+        <h4>Layanan Kami</h4>
+        <a href="menu-nasi-box.html">Nasi Box &amp; Harian</a>
+        <a href="menu-snack-box.html">Snack Box</a>
+        <a href="menu-tumpeng.html">Tumpeng &amp; Ingkung</a>
+        <a href="menu-hantaran.html">Hantaran &amp; Prasmanan</a>
+      </div>
+
+      <div class="footer__links">
+        <h4>Kontak &amp; Sosial</h4>
+        <a
+          href="https://wa.me/6287891882663"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer__icon-link"
+        >
+          <img src="assets/images/icon-wa.png" alt="" class="footer__icon-img" />
+          <span>0878-9188-2663</span>
+        </a>
+        <a
+          href="https://www.instagram.com/dapur.ummina/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer__icon-link"
+        >
+          <svg class="footer__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>@dapur.ummina</span>
+        </a>
+        <a
+          href="https://www.facebook.com/dapurummina/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer__icon-link"
+        >
+          <svg class="footer__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+          </svg>
+          <span>Dapur Ummina</span>
+        </a>
+        <span class="footer__icon-link">
+          <svg class="footer__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Wijimulyo, Nanggulan, Kulon Progo 55671</span>
+        </span>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>&copy; 2026 Dapur Ummina Yogyakarta. Katering &amp; Masakan Rumahan.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp CTA -->
+  <a
+    href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20tanya%20pricelist%20katering."
+    class="wa-float wa-float--left"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Hubungi Kami Via Whatsapp"
+  >
+    <img src="assets/images/icon-wa.png" alt="" class="wa-float__icon" />
+    <span>Hubungi Kami Via Whatsapp</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

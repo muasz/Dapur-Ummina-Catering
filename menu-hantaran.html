@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hantaran &amp; Ater-Ater — Dapur Ummina Catering Yogyakarta &amp; Kulon Progo</title>
+  <link
+    rel="icon"
+    type="image/png"
+    href="assets/images/logo-baru.png"
+  />
+  <meta
+    name="description"
+    content="Pilihan Paket Hantaran Lamaran/Pernikahan, Ater-Ater Ayam Seprapat, dan Prasmanan Acara Dapur Ummina Catering di Yogyakarta & Kulon Progo."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Oswald:wght@600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html#beranda" class="brand">
+        <img
+          src="assets/images/logo-dapur-ummina.png"
+          alt="Dapur Ummina Catering"
+          class="brand__logo"
+        />
+      </a>
+
+      <nav class="nav" id="navMenu" aria-label="Navigasi utama">
+        <a href="index.html#beranda" class="nav__link">Home</a>
+        <a href="profile.html" class="nav__link">Profile</a>
+        <div class="nav-dropdown" id="navDropdown">
+          <a
+            href="menu-nasi-box.html"
+            class="nav__link nav__link--active nav-dropdown__toggle"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Nasi Box <span aria-hidden="true">▾</span>
+          </a>
+          <div class="nav-dropdown__menu" role="menu">
+            <a href="menu-nasi-box.html" class="nav-dropdown__item" role="menuitem">
+              Menu Nasi Box &amp; Harian
+            </a>
+            <a href="menu-snack-box.html" class="nav-dropdown__item" role="menuitem">
+              Menu Snack Box
+            </a>
+            <a href="menu-tumpeng.html" class="nav-dropdown__item" role="menuitem">
+              Tumpeng &amp; Ingkung
+            </a>
+            <a href="menu-hantaran.html" class="nav-dropdown__item nav-dropdown__item--active" role="menuitem">
+              Hantaran &amp; Ater-Ater
+            </a>
+          </div>
+        </div>
+        <a href="paket-catering.html" class="nav__link">Paket Catering</a>
+        <a href="galeri.html" class="nav__link">Galeri</a>
+        <a href="kontak.html" class="nav__link">Kontak</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a
+          href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20tanya%20paket%20Hantaran%20%26%20Ater-Ater."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--gold btn--sm nav__cta"
+        >
+          Tanya Menu
+        </a>
+
+        <button
+          class="hamburger"
+          id="hamburgerBtn"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Menu Hero Banner -->
+    <section class="menu-page-hero">
+      <div class="container">
+        <div class="breadcrumb-inline">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">&raquo;</span>
+          <span>Hantaran &amp; Ater-Ater</span>
+        </div>
+
+        <div class="menu-page-hero__grid">
+          <div class="menu-page-hero__content">
+            <h1>Hantaran Cantik, Ater-Ater &amp; Prasmanan Acara</h1>
+            <p>
+              Wujudkan momen lamaran, pernikahan, aqiqah, hingga hajatan keluarga yang berkesan
+              bersama Dapur Ummina. Tersedia paket hantaran full nampan mulai Rp 1 jutaan, paket
+              ater-ater ayam seprapat, serta katering prasmanan sesuai anggaran Anda.
+            </p>
+          </div>
+
+          <div class="menu-page-hero__visual">
+            <div class="menu-hero-badge-card">
+              <div class="menu-hero-badge-card__text">
+                <span class="mh-dark">HANTARAN</span>
+                <span class="mh-gold">DAPUR UMMINA</span>
+                <span class="mh-script">Full Nampan</span>
+              </div>
+              <img
+                src="assets/images/prasmanan-1.jpg"
+                alt="Paket Hantaran dan Prasmanan Dapur Ummina"
+                class="menu-hero-badge-card__img"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pilihan Menu Hantaran & Prasmanan Grid -->
+    <section class="menu-packages-section">
+      <div class="container">
+        <div class="menu-packages-header">
+          <div class="intro-kicker">
+            <span class="intro-kicker__line" aria-hidden="true"></span>
+            <span>MENU TERSEDIA</span>
+          </div>
+          <h2>Pilihan Hantaran, Ater-Ater &amp; Prasmanan</h2>
+        </div>
+
+        <div class="paket-grid">
+          <article class="paket-card">
+            <h3>HANTARAN PERNIKAHAN</h3>
+            <span class="paket-card__subtitle">Mulai Rp 1 Jutaan (Full Nampan) :</span>
+            <ul class="paket-card__list">
+              <li>Paket Hantaran Calon Pengantin</li>
+              <li>Isian Penuh Nampan &amp; Tertata Cantik</li>
+              <li>Bebas Pilih Isian Masakan / Kue</li>
+              <li>Cocok untuk Lamaran &amp; Seserahan</li>
+              <li>Siap Serah Terima untuk Keluarga</li>
+            </ul>
+            <a
+              href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20tanya%20Paket%20Hantaran%20Pernikahan."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--sm btn--full"
+            >
+              Tanya Harga via WA
+            </a>
+          </article>
+
+          <article class="paket-card">
+            <h3>ATER-ATER AYAM SEPRAPAT</h3>
+            <span class="paket-card__subtitle">Menu Paket :</span>
+            <ul class="paket-card__list">
+              <li>Nasi Putih / Nasi Gurih</li>
+              <li>Ayam Seprapat (Ingkung / Goreng / Bacem)</li>
+              <li>Sambal Goreng &amp; Mie Goreng</li>
+              <li>Telur / Lauk Pendamping Tradisional</li>
+              <li>Kemasan Rapi untuk Tetangga &amp; Kerabat</li>
+            </ul>
+            <a
+              href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20tanya%20pricelist%20Ater-Ater%20Ayam%20Seprapat."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--sm btn--full"
+            >
+              Tanya Harga via WA
+            </a>
+          </article>
+
+          <article class="paket-card">
+            <h3>HANTARAN SYUKURAN / AQIQAH</h3>
+            <span class="paket-card__subtitle">Menu Paket :</span>
+            <ul class="paket-card__list">
+              <li>Paket Box / Besek Hantaran Keluarga</li>
+              <li>Nasi + Olahan Daging / Ayam Rumahan</li>
+              <li>Sayur, Sambal, &amp; Jajanan Tradisional</li>
+              <li>Bisa Request Kartu Ucapan / Doa</li>
+              <li>Higienis &amp; Porsi Mengenyangkan</li>
+            </ul>
+            <a
+              href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20tanya%20pricelist%20Hantaran%20Syukuran%20%2F%20Aqiqah."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--sm btn--full"
+            >
+              Tanya Harga via WA
+            </a>
+          </article>
+
+          <article class="paket-card">
+            <h3>KATERING PRASMANAN</h3>
+            <span class="paket-card__subtitle">Menu Paket :</span>
+            <ul class="paket-card__list">
+              <li>Nasi Putih &amp; Nasi Goreng / Liwet</li>
+              <li>2 Pilihan Lauk Utama (Daging &amp; Ayam)</li>
+              <li>Sup / Sayur Hangat &amp; Tumisan</li>
+              <li>Buah Potong, Kerupuk &amp; Sambal</li>
+              <li>Menyesuaikan Jumlah Tamu &amp; Bujet</li>
+            </ul>
+            <a
+              href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20konsultasi%20Katering%20Prasmanan."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--sm btn--full"
+            >
+              Konsultasi via WA
+            </a>
+          </article>
+        </div>
+
+        <div class="snack-showcase-wrap">
+          <div class="menu-packages-header">
+            <div class="intro-kicker">
+              <span class="intro-kicker__line" aria-hidden="true"></span>
+              <span>DOKUMENTASI PRASMANAN</span>
+            </div>
+            <h2>Sajian Prasmanan &amp; Hantaran Dapur Ummina</h2>
+          </div>
+
+          <div class="gallery-grid">
+            <button class="gallery-card" type="button" data-caption="Prasmanan Pernikahan & Acara Lengkap — Dapur Ummina">
+              <img src="assets/images/prasmanan-1.jpg" alt="Prasmanan Pernikahan Dapur Ummina" />
+            </button>
+            <button class="gallery-card" type="button" data-caption="Sambal Goreng Krecek & Telur Puyuh — Dapur Ummina">
+              <img src="assets/images/prasmanan-2.jpg" alt="Sambal Goreng Krecek dan Telur Puyuh Dapur Ummina" />
+            </button>
+            <button class="gallery-card" type="button" data-caption="Rendang Daging Sapi Spesial — Dapur Ummina">
+              <img src="assets/images/prasmanan-3.jpg" alt="Rendang Daging Sapi Dapur Ummina" />
+            </button>
+            <button class="gallery-card" type="button" data-caption="Ayam Goreng Bumbu Rempah — Dapur Ummina">
+              <img src="assets/images/prasmanan-4.jpg" alt="Ayam Goreng Bumbu Dapur Ummina" />
+            </button>
+            <button class="gallery-card" type="button" data-caption="Oseng Daun Pepaya Khas Rumahan — Dapur Ummina">
+              <img src="assets/images/prasmanan-5.jpg" alt="Oseng Daun Pepaya Dapur Ummina" />
+            </button>
+            <button class="gallery-card" type="button" data-caption="Olahan Ayam Prasmanan — Dapur Ummina">
+              <img src="assets/images/prasmanan-6.jpg" alt="Olahan Ayam Prasmanan Dapur Ummina" />
+            </button>
+            <button class="gallery-card" type="button" data-caption="Sambal Goreng Kentang Ati & Kapri — Dapur Ummina">
+              <img src="assets/images/prasmanan-7.jpg" alt="Sambal Goreng Kentang Ati Dapur Ummina" />
+            </button>
+            <button class="gallery-card" type="button" data-caption="Telur Bacem & Pindang Tradisional — Dapur Ummina">
+              <img src="assets/images/prasmanan-8.jpg" alt="Telur Bacem Tradisional Dapur Ummina" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="galleryLightbox" hidden aria-modal="true" role="dialog" aria-label="Pratinjau foto prasmanan">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Tutup pratinjau">&times;</button>
+    <div class="lightbox__content">
+      <img src="" alt="" id="lightboxImg" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <div class="brand brand--footer">
+          <img
+            src="assets/images/logo-dapur-ummina.png"
+            alt="Dapur Ummina Catering"
+            class="brand__logo brand__logo--footer"
+          />
+        </div>
+        <p>
+          Layanan katering dan masakan rumahan di area Yogyakarta (Sleman/Depok &amp; Kulon Progo)
+          untuk nasi box, snack box, tumpeng, hantaran, dan prasmanan.
+        </p>
+      </div>
+
+      <div class="footer__links">
+        <h4>Navigasi</h4>
+        <a href="index.html#beranda">Beranda</a>
+        <a href="profile.html">Profile</a>
+        <a href="menu-nasi-box.html">Menu Nasi Box</a>
+        <a href="index.html#pesan">Hubungi &amp; Pesan</a>
+      </div>
+
+      <div class="footer__links">
+        <h4>Layanan Kami</h4>
+        <a href="menu-nasi-box.html">Nasi Box &amp; Harian</a>
+        <a href="menu-snack-box.html">Snack Box</a>
+        <a href="menu-tumpeng.html">Tumpeng &amp; Ingkung</a>
+        <a href="menu-hantaran.html">Hantaran &amp; Prasmanan</a>
+      </div>
+
+      <div class="footer__links">
+        <h4>Kontak &amp; Sosial</h4>
+        <a
+          href="https://wa.me/6287891882663"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer__icon-link"
+        >
+          <img src="assets/images/icon-wa.png" alt="" class="footer__icon-img" />
+          <span>0878-9188-2663</span>
+        </a>
+        <a
+          href="https://www.instagram.com/dapur.ummina/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer__icon-link"
+        >
+          <svg class="footer__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>@dapur.ummina</span>
+        </a>
+        <a
+          href="https://www.facebook.com/dapurummina/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer__icon-link"
+        >
+          <svg class="footer__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+          </svg>
+          <span>Dapur Ummina</span>
+        </a>
+        <span class="footer__icon-link">
+          <svg class="footer__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Wijimulyo, Nanggulan, Kulon Progo 55671</span>
+        </span>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>&copy; 2026 Dapur Ummina Yogyakarta. Katering &amp; Masakan Rumahan.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp CTA -->
+  <a
+    href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20tanya%20pricelist%20katering."
+    class="wa-float wa-float--left"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Hubungi Kami Via Whatsapp"
+  >
+    <img src="assets/images/icon-wa.png" alt="" class="wa-float__icon" />
+    <span>Hubungi Kami Via Whatsapp</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

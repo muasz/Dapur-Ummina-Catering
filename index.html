@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dapur Ummina — Katering &amp; Masakan Rumahan Yogyakarta (Sleman &amp; Kulon Progo)</title>
+  <link rel="icon" type="image/png" href="assets/images/logo-baru.png" />
+  <meta
+    name="description"
+    content="Dapur Ummina adalah layanan katering dan masakan rumahan di area Yogyakarta (Sleman/Depok dan Kulon Progo) yang melayani nasi box, snack box, tumpeng &amp; ingkung, hantaran &amp; ater-ater, hingga prasmanan acara."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Oswald:wght@600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#beranda" class="brand">
+        <img
+          src="assets/images/logo-dapur-ummina.png"
+          alt="Dapur Ummina Catering"
+          class="brand__logo"
+        />
+      </a>
+
+      <nav class="nav" id="navMenu" aria-label="Navigasi utama">
+        <a href="#beranda" class="nav__link nav__link--active">Home</a>
+        <a href="profile.html" class="nav__link">Profile</a>
+        <div class="nav-dropdown" id="navDropdown">
+          <a
+            href="#layanan"
+            class="nav__link nav-dropdown__toggle"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Nasi Box <span aria-hidden="true">▾</span>
+          </a>
+          <div class="nav-dropdown__menu" role="menu">
+            <a href="menu-nasi-box.html" class="nav-dropdown__item" role="menuitem">
+              Menu Nasi Box &amp; Harian
+            </a>
+            <a href="menu-snack-box.html" class="nav-dropdown__item" role="menuitem">
+              Menu Snack Box
+            </a>
+            <a href="menu-tumpeng.html" class="nav-dropdown__item" role="menuitem">
+              Tumpeng &amp; Ingkung
+            </a>
+            <a href="menu-hantaran.html" class="nav-dropdown__item" role="menuitem">
+              Hantaran &amp; Ater-Ater
+            </a>
+          </div>
+        </div>
+        <a href="paket-catering.html" class="nav__link">Paket Catering</a>
+        <a href="galeri.html" class="nav__link">Galeri</a>
+        <a href="kontak.html" class="nav__link">Kontak</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a
+          href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20tanya%20menu%20dan%20pricelist%20catering."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--gold btn--sm nav__cta"
+        >
+          Tanya Menu
+        </a>
+
+        <button
+          class="hamburger"
+          id="hamburgerBtn"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section (Reference-Matched Layout) -->
+    <section class="hero-ref" id="beranda">
+      <div class="hero-ref__lights" aria-hidden="true"></div>
+      <div class="container hero-ref__grid">
+        <!-- Left Collage -->
+        <div class="hero-ref__collage">
+          <div class="collage-backdrop"></div>
+          <img
+            src="assets/images/nasi-box-2.webp"
+            alt="Nasi Box Dapur Ummina"
+            class="collage-img collage-img--left"
+          />
+          <img
+            src="assets/images/snack-box-1.webp"
+            alt="Snack Box & Hantaran Dapur Ummina"
+            class="collage-img collage-img--top"
+          />
+          <img
+            src="assets/images/menu-tumpeng.jpg"
+            alt="Nasi Tumpeng Dapur Ummina"
+            class="collage-img collage-img--main"
+          />
+          <div class="collage-url-pill">
+            <span>@dapur.ummina</span>
+            <span aria-hidden="true">🔍</span>
+          </div>
+        </div>
+
+        <!-- Right Welcome Content -->
+        <div class="hero-ref__content">
+          <div class="hero-ref__location">
+            <span class="loc-pin" aria-hidden="true">📍</span>
+            <div>
+              <strong>Temukan Kami</strong>
+              <span>Dukuh, Wijimulyo, Kec. Nanggulan, Kabupaten Kulon Progo, Daerah Istimewa Yogyakarta 55671</span>
+            </div>
+          </div>
+
+          <div class="hero-ref__banner">SELAMAT DATANG DI</div>
+          <h1 class="hero-ref__title">DAPUR UMMINA</h1>
+          <p class="hero-ref__script">Pengalaman Kuliner yang Tidak Terlupakan</p>
+
+          <p class="hero-ref__desc">
+            Jelajahi hidangan masakan rumahan kami yang disiapkan dengan cinta dan perhatian untuk
+            setiap acara Anda di Yogyakarta, Sleman, hingga Kulon Progo. Mulai dari nasi box,
+            snack box, tumpeng &amp; ingkung, hingga hantaran spesial.
+          </p>
+
+          <a href="#layanan" class="hero-ref__cta">
+            <span>TEMUKAN PAKET CATERING KAMI</span>
+            <span class="cta-arrow" aria-hidden="true">›</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Column Highlights Strip (Reference Style) -->
+    <section class="highlights-strip">
+      <div class="container">
+        <div class="highlights-strip__grid">
+          <article class="highlight-item">
+            <div class="highlight-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 22h28v16a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V22Z" />
+                <path d="M14 22c0-6 4-10 10-10s10 4 10 10" />
+                <path d="M24 8v4M17 10l2 3M31 10l-2 3" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Bahan Baku Segar</h3>
+            <p>
+              Menawarkan hidangan masakan rumahan berkualitas tinggi dengan bahan baku segar dan
+              pilihan setiap hari.
+            </p>
+          </article>
+
+          <article class="highlight-item">
+            <div class="highlight-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="24" cy="18" r="6" />
+                <path d="M12 38c0-6.6 5.4-12 12-12s12 5.4 12 12" stroke-linecap="round" />
+                <path d="M35 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Pelayanan Profesional</h3>
+            <p>
+              Diolah higienis dengan cita rasa rumahan yang konsisten, ramah, dan pengantaran
+              tepat waktu.
+            </p>
+          </article>
+
+          <article class="highlight-item">
+            <div class="highlight-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="14" y="6" width="20" height="36" rx="4" />
+                <path d="M21 36h6" stroke-linecap="round" />
+                <path d="M20 18l3 3 6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Pemesanan Mudah</h3>
+            <p>
+              Proses pemesanan praktis melalui WhatsApp dengan pilihan menu dan porsi fleksibel
+              sesuai bujet.
+            </p>
+          </article>
+
+          <article class="highlight-item">
+            <div class="highlight-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 34h24v4H12z" />
+                <path d="M16 34v-8a8 8 0 0 1 16 0v8" />
+                <path d="M24 18v-4M20 14h8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Area Jogja &amp; Kulon Progo</h3>
+            <p>
+              Melayani pengiriman ke Kulon Progo, Sleman, dan Yogyakarta untuk acara keluarga
+              hingga instansi.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Welcome Intro Section (Reference Style) -->
+    <section class="welcome-intro section">
+      <div class="container welcome-intro__grid">
+        <div class="welcome-intro__visual">
+          <div class="promo-card">
+            <div class="promo-card__header">
+              <strong>DAPUR UMMINA</strong>
+              <span>Jasa Katering Terpercaya</span>
+            </div>
+            <img
+              src="assets/images/menu-tumpeng.jpg"
+              alt="Sajian spesial Tumpeng dan Nasi Box Dapur Ummina"
+              class="promo-card__img"
+            />
+            <div class="promo-pill promo-pill--left">
+              <strong>Paduan</strong>
+              <span>Budaya &amp; Rasa</span>
+            </div>
+            <div class="promo-pill promo-pill--right">
+              <span>Sajian Istimewa</span>
+              <strong>100%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="welcome-intro__content">
+          <div class="intro-kicker">
+            <span class="intro-kicker__line" aria-hidden="true"></span>
+            <span>SELAMAT DATANG</span>
+          </div>
+          <h2 class="welcome-intro__title">Dapur Ummina Catering Service</h2>
+          <p>
+            <strong>Dapur Ummina</strong> adalah penyedia layanan katering dan masakan rumahan
+            terpercaya yang berbasis di Nanggulan, Kulon Progo, Daerah Istimewa Yogyakarta, serta
+            melayani area Yogyakarta dan Sleman. Kami menghadirkan sajian masakan rumahan dan
+            khas daerah—termasuk aneka olahan ayam dan nasi liwet—untuk rapat, kantor, syukuran,
+            hingga makan harian.
+          </p>
+          <p>
+            Dengan pilihan layanan lengkap mulai dari <strong>Nasi Box</strong>,
+            <strong>Snack Box</strong>, <strong>Tumpeng &amp; Ingkung</strong>,
+            <strong>Hantaran &amp; Ater-Ater</strong>, hingga
+            <strong>Katering Prasmanan</strong>, kami berkomitmen menyesuaikan menu dan anggaran
+            agar setiap momen istimewa Anda berkesan dan tak terlupakan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paket Kami (2x2 Photo Card Showcase - Reference Style) -->
+    <section class="packages-showcase section" id="layanan">
+      <div class="container">
+        <div class="section-header">
+          <div class="intro-kicker intro-kicker--center">
+            <span class="intro-kicker__line" aria-hidden="true"></span>
+            <span>PAKET KAMI</span>
+          </div>
+          <h2 class="section-title">Penawaran Spesial untuk Setiap Acara</h2>
+          <p class="section-desc">
+            Setiap paket Dapur Ummina dirancang dengan teliti, menggunakan bahan-bahan segar
+            berkualitas tinggi dan dimasak dengan cita rasa rumahan untuk memastikan momen Anda
+            dan tamu Anda berkesan.
+          </p>
+        </div>
+
+        <div class="packages-showcase__grid">
+          <a href="menu-nasi-box.html" class="package-tile">
+            <img src="assets/images/nasi-box-4.webp" alt="Menu Nasi Box & Paket Harian Dapur Ummina" />
+            <div class="package-tile__overlay">
+              <h3>Menu Nasi Box &amp; Harian</h3>
+              <span>🍴 10 Paket Tersedia</span>
+            </div>
+          </a>
+
+          <a href="menu-snack-box.html" class="package-tile">
+            <img src="assets/images/snack-box-1.webp" alt="Menu Snack Box Dapur Ummina" />
+            <div class="package-tile__overlay">
+              <h3>Menu Snack Box</h3>
+              <span>🍴 8 Paket Tersedia</span>
+            </div>
+          </a>
+
+          <a href="menu-tumpeng.html" class="package-tile">
+            <img src="assets/images/menu-tumpeng.jpg" alt="Tumpeng dan Ingkung Dapur Ummina" />
+            <div class="package-tile__overlay">
+              <h3>Tumpeng &amp; Ingkung</h3>
+              <span>🍴 5 Paket Tersedia</span>
+            </div>
+          </a>
+
+          <a href="menu-hantaran.html" class="package-tile">
+            <img src="assets/images/prasmanan-1.jpg" alt="Hantaran, Ater-Ater dan Prasmanan Dapur Ummina" />
+            <div class="package-tile__overlay">
+              <h3>Hantaran &amp; Prasmanan</h3>
+              <span>🍴 6 Paket Tersedia</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang Kami -->
+    <section class="about section section--tinted" id="tentang">
+      <div class="container about__grid">
+        <div class="about__media">
+          <img
+            src="assets/images/menu-tumpeng.jpg"
+            alt="Tumpeng dan masakan rumahan Dapur Ummina Yogyakarta"
+            class="about__image"
+          />
+        </div>
+        <div class="about__content">
+          <span class="section-tag">Tentang Dapur Ummina</span>
+          <h2 class="section-title">Katering Rumahan Terpercaya di Yogyakarta</h2>
+          <p>
+            <strong>Dapur Ummina</strong> adalah layanan katering dan masakan rumahan yang
+            berbasis di Nanggulan, Kulon Progo, Daerah Istimewa Yogyakarta dan melayani
+            pengiriman ke wilayah Yogyakarta dan sekitarnya, termasuk Kulon Progo.
+          </p>
+          <p>
+            Berawal dari dapur rumahan yang mengutamakan kelezatan olahan ayam dan masakan khas
+            daerah, kami siap membantu kebutuhan konsumsi Anda—mulai dari nasi box harian, snack
+            box rapat, tumpeng &amp; ingkung tasyakuran, hingga hantaran lamaran dan pernikahan.
+          </p>
+
+          <div class="about__highlights">
+            <div class="about__highlight">
+              <strong>Lokasi Dapur di Nanggulan, Kulon Progo</strong>
+              <span>Dukuh, Wijimulyo, Kec. Nanggulan, Kabupaten Kulon Progo, Daerah Istimewa Yogyakarta 55671.</span>
+            </div>
+            <div class="about__highlight">
+              <strong>Jangkauan Kulon Progo &amp; Yogyakarta</strong>
+              <span>Konfirmasi titik jemput atau ongkir langsung via WhatsApp sebelum order.</span>
+            </div>
+          </div>
+
+          <a href="#pesan" class="btn btn--primary">Konsultasi Acara Anda Sekarang</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni & Galeri Sosial -->
+    <section class="testimonials section" id="testimoni">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Ulasan Pelanggan</span>
+          <h2 class="section-title">Dipercaya untuk Acara Keluarga &amp; Instansi</h2>
+          <p class="section-desc">
+            Lihat juga dokumentasi menu dan hantaran terbaru kami di Instagram
+            <a
+              href="https://www.instagram.com/dapur.ummina/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color: var(--primary); font-weight: 600;"
+            >
+              @dapur.ummina
+            </a>
+            dan TikTok @dapur.ummina.
+          </p>
+        </div>
+
+        <div class="testimonials__grid">
+          <article class="testimonial-card">
+            <div class="testimonial-card__stars" aria-label="5 dari 5 bintang">★★★★★</div>
+            <p class="testimonial-card__quote">
+              “Nasi box olahan ayam dan nasi liwetnya selalu jadi andalan kalau ada rapat di
+              Sleman. Rasanya pas masakan rumahan, porsinya mengenyangkan.”
+            </p>
+            <div class="testimonial-card__author">
+              <strong>Pelanggan Rapat &amp; Kantor</strong>
+              <span>Area Depok, Sleman</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-card__stars" aria-label="5 dari 5 bintang">★★★★★</div>
+            <p class="testimonial-card__quote">
+              “Pesan paket hantaran pernikahan di Dapur Ummina isiannya penuh nampan, penataannya
+              cantik, dan bisa pilih isian sesuai keinginan keluarga.”
+            </p>
+            <div class="testimonial-card__author">
+              <strong>Keluarga Acara Lamaran</strong>
+              <span>Yogyakarta</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-card__stars" aria-label="5 dari 5 bintang">★★★★★</div>
+            <p class="testimonial-card__quote">
+              “Tumpeng dan ater-ater ayamnya mantap banget untuk acara syukuran di Kulon Progo.
+              Adminnya ramah diajak diskusi soal bujet.”
+            </p>
+            <div class="testimonial-card__author">
+              <strong>Pelanggan Syukuran</strong>
+              <span>Area Kulon Progo</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order & Contact Section -->
+    <section class="contact section section--tinted" id="pesan">
+      <div class="container contact__grid" id="kontak">
+        <div class="contact__info">
+          <div class="intro-kicker">
+            <span class="intro-kicker__line" aria-hidden="true"></span>
+            <span>HUBUNGI &amp; PESAN</span>
+          </div>
+          <h2 class="section-title">Konsultasi &amp; Cek Tanggal Acara Anda</h2>
+          <p>
+            Isi formulir di samping untuk langsung mengirim detail kebutuhan acara ke WhatsApp
+            Dapur Ummina (0878-9188-2663), atau hubungi kami melalui info berikut.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <div>
+                <strong>Alamat Dapur (Nanggulan, Kulon Progo)</strong>
+                <a
+                  href="https://maps.app.goo.gl/1tTE1MGL1gPx2cgSA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Dukuh, Wijimulyo, Kec. Nanggulan, Kabupaten Kulon Progo, Daerah
+                  Istimewa Yogyakarta 55671
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">
+                <img src="assets/images/icon-wa.png" alt="" />
+              </span>
+              <div>
+                <strong>WhatsApp Resmi</strong>
+                <a href="https://wa.me/6287891882663" target="_blank" rel="noopener noreferrer">
+                  0878-9188-2663
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="1" y="3" width="15" height="13" rx="2" />
+                  <path d="M16 8h4l3 3v5h-7V8z" />
+                  <circle cx="5.5" cy="18.5" r="2.5" />
+                  <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg>
+              </span>
+              <div>
+                <strong>Area Layanan</strong>
+                <span>Yogyakarta dan sekitarnya (termasuk Sleman/Depok &amp; Kulon Progo)</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <div>
+                <strong>Media Sosial Resmi</strong>
+                <span>
+                  IG:
+                  <a
+                    href="https://www.instagram.com/dapur.ummina/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    @dapur.ummina
+                  </a>
+                  &middot; FB:
+                  <a
+                    href="https://www.facebook.com/dapurummina/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Dapur Ummina
+                  </a>
+                  &middot; TikTok: @dapur.ummina
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="order-form" id="orderForm" novalidate>
+          <h3>Formulir Tanya Pricelist &amp; Pesan</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customerName">Nama Lengkap / Instansi</label>
+              <input
+                type="text"
+                id="customerName"
+                name="customerName"
+                placeholder="Contoh: Ibu Rina / Kantor Sleman"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="customerPhone">Nomor WhatsApp</label>
+              <input
+                type="tel"
+                id="customerPhone"
+                name="customerPhone"
+                placeholder="Contoh: 087891882663"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="packageSelect">Jenis Pesanan / Paket</label>
+            <select id="packageSelect" name="packageSelect" required>
+              <option value="">-- Pilih Layanan --</option>
+              <option value="Nasi Box Olahan Ayam Rumahan">
+                Nasi Box Olahan Ayam Rumahan
+              </option>
+              <option value="Paket Nasi Liwet & Masakan Harian">
+                Paket Nasi Liwet &amp; Masakan Harian
+              </option>
+              <option value="Snack Box Jajanan & Camilan">
+                Snack Box Jajanan &amp; Camilan
+              </option>
+              <option value="Tumpeng & Ingkung Tasyakuran">
+                Tumpeng &amp; Ingkung Tasyakuran
+              </option>
+              <option value="Paket Hantaran & Ater-Ater">
+                Paket Hantaran &amp; Ater-Ater
+              </option>
+              <option value="Katering Acara & Prasmanan">
+                Katering Acara &amp; Prasmanan
+              </option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="portionCount">Perkiraan Jumlah Porsi / Box</label>
+              <input
+                type="number"
+                id="portionCount"
+                name="portionCount"
+                min="1"
+                placeholder="Contoh: 30"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="eventDate">Tanggal Acara / Pengiriman</label>
+              <input type="date" id="eventDate" name="eventDate" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Kisaran Bujet, Lokasi &amp; Catatan (Opsional)</label>
+            <textarea
+              id="notes"
+              name="notes"
+              rows="3"
+              placeholder="Contoh: Kirim ke Nanggulan / Yogyakarta, bujet sekitar ..., request menu..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full btn--lg">
+            Kirim ke WhatsApp Dapur Ummina
+          </button>
+          <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <div class="brand brand--footer">
+          <img
+            src="assets/images/logo-dapur-ummina.png"
+            alt="Dapur Ummina Catering"
+            class="brand__logo brand__logo--footer"
+          />
+        </div>
+        <p>
+          Layanan katering dan masakan rumahan di area Yogyakarta (Sleman/Depok &amp; Kulon Progo)
+          untuk nasi box, snack box, tumpeng, hantaran, dan prasmanan.
+        </p>
+      </div>
+
+      <div class="footer__links">
+        <h4>Navigasi</h4>
+        <a href="#beranda">Beranda</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#layanan">Menu &amp; Paket</a>
+        <a href="profile.html">Tentang Kami</a>
+      </div>
+
+      <div class="footer__links">
+        <h4>Layanan Kami</h4>
+        <a href="menu-nasi-box.html">Nasi Box &amp; Harian</a>
+        <a href="menu-snack-box.html">Snack Box</a>
+        <a href="menu-tumpeng.html">Tumpeng &amp; Ingkung</a>
+        <a href="menu-hantaran.html">Hantaran &amp; Prasmanan</a>
+      </div>
+
+      <div class="footer__links">
+        <h4>Kontak &amp; Sosial</h4>
+        <a
+          href="https://wa.me/6287891882663"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer__icon-link"
+        >
+          <img src="assets/images/icon-wa.png" alt="" class="footer__icon-img" />
+          <span>0878-9188-2663</span>
+        </a>
+        <a
+          href="https://www.instagram.com/dapur.ummina/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer__icon-link"
+        >
+          <svg class="footer__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>@dapur.ummina</span>
+        </a>
+        <a
+          href="https://www.facebook.com/dapurummina/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer__icon-link"
+        >
+          <svg class="footer__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+          </svg>
+          <span>Dapur Ummina</span>
+        </a>
+        <span class="footer__icon-link">
+          <svg class="footer__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Wijimulyo, Nanggulan, Kulon Progo 55671</span>
+        </span>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>&copy; 2026 Dapur Ummina Yogyakarta. Katering &amp; Masakan Rumahan.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp CTA -->
+  <a
+    href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20tanya%20pricelist%20katering."
+    class="wa-float wa-float--left"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Hubungi Kami Via Whatsapp"
+  >
+    <img src="assets/images/icon-wa.png" alt="" class="wa-float__icon" />
+    <span>Hubungi Kami Via Whatsapp</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

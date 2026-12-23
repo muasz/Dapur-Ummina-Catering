@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri — Dapur Ummina Catering Yogyakarta &amp; Kulon Progo</title>
+  <link
+    rel="icon"
+    type="image/png"
+    href="assets/images/logo-baru.png"
+  />
+  <meta
+    name="description"
+    content="Galeri dokumentasi sajian Dapur Ummina Catering — nasi box, snack box, tumpeng & ingkung, hantaran, dan prasmanan acara di Yogyakarta & Kulon Progo."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Oswald:wght@600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html#beranda" class="brand">
+        <img
+          src="assets/images/logo-dapur-ummina.png"
+          alt="Dapur Ummina Catering"
+          class="brand__logo"
+        />
+      </a>
+
+      <nav class="nav" id="navMenu" aria-label="Navigasi utama">
+        <a href="index.html#beranda" class="nav__link">Home</a>
+        <a href="profile.html" class="nav__link">Profile</a>
+        <div class="nav-dropdown" id="navDropdown">
+          <a
+            href="menu-nasi-box.html"
+            class="nav__link nav-dropdown__toggle"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Nasi Box <span aria-hidden="true">▾</span>
+          </a>
+          <div class="nav-dropdown__menu" role="menu">
+            <a href="menu-nasi-box.html" class="nav-dropdown__item" role="menuitem">
+              Menu Nasi Box &amp; Harian
+            </a>
+            <a href="menu-snack-box.html" class="nav-dropdown__item" role="menuitem">
+              Menu Snack Box
+            </a>
+            <a href="menu-tumpeng.html" class="nav-dropdown__item" role="menuitem">
+              Tumpeng &amp; Ingkung
+            </a>
+            <a href="menu-hantaran.html" class="nav-dropdown__item" role="menuitem">
+              Hantaran &amp; Ater-Ater
+            </a>
+          </div>
+        </div>
+        <a href="paket-catering.html" class="nav__link">Paket Catering</a>
+        <a href="galeri.html" class="nav__link nav__link--active">Galeri</a>
+        <a href="kontak.html" class="nav__link">Kontak</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a
+          href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20tanya%20menu%20dan%20pricelist%20catering."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--gold btn--sm nav__cta"
+        >
+          Tanya Menu
+        </a>
+
+        <button
+          class="hamburger"
+          id="hamburgerBtn"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+      <div class="container breadcrumb-bar__inner">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">&raquo;</span>
+        <span>Galeri</span>
+      </div>
+    </div>
+
+    <!-- Gallery Grid (4 Columns - Reference Style) -->
+    <section class="gallery-section">
+      <div class="container">
+        <div class="gallery-grid">
+          <button class="gallery-card" type="button" data-caption="Nasi Box Ayam Goreng & Buah Jeruk — Dapur Ummina">
+            <img src="assets/images/nasi-box-1.webp" alt="Nasi Box Ayam Goreng dan Buah Jeruk Dapur Ummina" />
+          </button>
+          <button class="gallery-card" type="button" data-caption="Tumpeng Kuning Tradisional — Dapur Ummina">
+            <img src="assets/images/menu-tumpeng.jpg" alt="Tumpeng Kuning Tradisional Dapur Ummina" />
+          </button>
+          <button class="gallery-card" type="button" data-caption="Snack Box Kue Basah & Camilan — Dapur Ummina">
+            <img src="assets/images/snack-box-1.webp" alt="Snack Box Kue Basah dan Camilan Dapur Ummina" />
+          </button>
+          <button class="gallery-card" type="button" data-caption="Prasmanan & Katering Acara — Dapur Ummina">
+            <img src="assets/images/prasmanan-1.jpg" alt="Prasmanan dan Katering Acara Dapur Ummina" />
+          </button>
+
+          <button class="gallery-card" type="button" data-caption="Tumpeng Tasyakuran Ulang Tahun — Dapur Ummina">
+            <img src="assets/images/tumpeng-ulang-tahun.jpg" alt="Tumpeng Tasyakuran Ulang Tahun Dapur Ummina" />
+          </button>
+          <button class="gallery-card" type="button" data-caption="Nasi Box Ayam Bakar & Lalapan — Dapur Ummina">
+            <img src="assets/images/nasi-box-2.webp" alt="Nasi Box Ayam Bakar dan Lalapan Dapur Ummina" />
+          </button>
+          <button class="gallery-card" type="button" data-caption="Prasmanan Snack, Brownies, Puding & Kue Tradisional — Dapur Ummina">
+            <img src="assets/images/snack-table-1.jpg" alt="Prasmanan Snack dan Kue Dapur Ummina" />
+          </button>
+          <button class="gallery-card" type="button" data-caption="Tampah Jajanan Tradisional — Dapur Ummina">
+            <img src="assets/images/snack-tradisional-1.jpg" alt="Tampah Jajanan Tradisional Dapur Ummina" />
+          </button>
+
+          <button class="gallery-card" type="button" data-caption="Snack Box Rapat Lengkap dengan Puding & Air Mineral — Dapur Ummina">
+            <img src="assets/images/snack-box-3.webp" alt="Snack Box Rapat Lengkap Dapur Ummina" />
+          </button>
+          <button class="gallery-card" type="button" data-caption="Nasi Box Komplit Ayam Bakar, Lemper & Puding — Dapur Ummina">
+            <img src="assets/images/nasi-box-3.webp" alt="Nasi Box Komplit Dapur Ummina" />
+          </button>
+          <button class="gallery-card" type="button" data-caption="Nasi Box Ayam Kremes & Bihun Goreng — Dapur Ummina">
+            <img src="assets/images/nasi-box-4.webp" alt="Nasi Box Ayam Kremes dan Bihun Goreng Dapur Ummina" />
+          </button>
+          <button class="gallery-card" type="button" data-caption="Tumpeng Spesial Ulang Tahun & Acara — Dapur Ummina">
+            <img src="assets/images/tumpeng-ulang-tahun.jpg" alt="Tumpeng Spesial Ulang Tahun Dapur Ummina" />
+          </button>
+        </div>
+
+        <div class="gallery-social-note">
+          <p>
+            Lihat lebih banyak dokumentasi menu &amp; hantaran terbaru di Instagram
+            <a href="https://www.instagram.com/dapur.ummina/" target="_blank" rel="noopener noreferrer">
+              @dapur.ummina
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="galleryLightbox" hidden aria-modal="true" role="dialog" aria-label="Pratinjau foto galeri">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Tutup pratinjau">&times;</button>
+    <div class="lightbox__content">
+      <img src="" alt="" id="lightboxImg" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <div class="brand brand--footer">
+          <img
+            src="assets/images/logo-dapur-ummina.png"
+            alt="Dapur Ummina Catering"
+            class="brand__logo brand__logo--footer"
+          />
+        </div>
+        <p>
+          Layanan katering dan masakan rumahan di area Yogyakarta (Sleman/Depok &amp; Kulon Progo)
+          untuk nasi box, snack box, tumpeng, hantaran, dan prasmanan.
+        </p>
+      </div>
+
+      <div class="footer__links">
+        <h4>Navigasi</h4>
+        <a href="index.html#beranda">Beranda</a>
+        <a href="profile.html">Profile</a>
+        <a href="paket-catering.html">Paket Catering</a>
+        <a href="galeri.html">Galeri</a>
+      </div>
+
+      <div class="footer__links">
+        <h4>Layanan Kami</h4>
+        <a href="menu-nasi-box.html">Nasi Box &amp; Harian</a>
+        <a href="menu-snack-box.html">Snack Box</a>
+        <a href="menu-tumpeng.html">Tumpeng &amp; Ingkung</a>
+        <a href="menu-hantaran.html">Hantaran &amp; Prasmanan</a>
+      </div>
+
+      <div class="footer__links">
+        <h4>Kontak &amp; Sosial</h4>
+        <a
+          href="https://wa.me/6287891882663"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer__icon-link"
+        >
+          <img src="assets/images/icon-wa.png" alt="" class="footer__icon-img" />
+          <span>0878-9188-2663</span>
+        </a>
+        <a
+          href="https://www.instagram.com/dapur.ummina/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer__icon-link"
+        >
+          <svg class="footer__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>@dapur.ummina</span>
+        </a>
+        <a
+          href="https://www.facebook.com/dapurummina/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer__icon-link"
+        >
+          <svg class="footer__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+          </svg>
+          <span>Dapur Ummina</span>
+        </a>
+        <span class="footer__icon-link">
+          <svg class="footer__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Wijimulyo, Nanggulan, Kulon Progo 55671</span>
+        </span>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>&copy; 2026 Dapur Ummina Yogyakarta. Katering &amp; Masakan Rumahan.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp CTA -->
+  <a
+    href="https://wa.me/6287891882663?text=Halo%20Dapur%20Ummina%2C%20saya%20ingin%20tanya%20pricelist%20katering."
+    class="wa-float wa-float--left"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Hubungi Kami Via Whatsapp"
+  >
+    <img src="assets/images/icon-wa.png" alt="" class="wa-float__icon" />
+    <span>Hubungi Kami Via Whatsapp</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
