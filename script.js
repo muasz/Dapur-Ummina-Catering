@@ -71,7 +71,7 @@ if (hamburgerBtn && navMenu) {
   const mobileDropdownParent = document.getElementById("navDropdown");
   if (mobileDropdownToggle && mobileDropdownParent) {
     mobileDropdownToggle.addEventListener("click", (e) => {
-      if (window.innerWidth <= 768) {
+      if (window.innerWidth <= 980) {
         e.preventDefault();
         const isOpen = mobileDropdownParent.classList.toggle("open");
         mobileDropdownToggle.setAttribute("aria-expanded", String(isOpen));
