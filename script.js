@@ -127,6 +127,110 @@ packageTriggerLinks.forEach((item) => {
   });
 });
 
+// Sync Content from Admin CMS (localStorage) if available
+const CMS_STORAGE_KEY = "dapur_ummina_cms_v1";
+let cmsWhatsapp = "6287891882663";
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+(function syncFromAdminCMS() {
+  try {
+    const raw = localStorage.getItem(CMS_STORAGE_KEY);
+    if (!raw) return;
+    const cms = JSON.parse(raw);
+
+    // 1. Sync WhatsApp & Settings
+    if (cms.settings?.whatsapp) {
+      cmsWhatsapp = cms.settings.whatsapp.replace(/\D/g, "") || cmsWhatsapp;
+      document.querySelectorAll('a[href*="wa.me/"]').forEach((link) => {
+        link.href = link.href.replace(/wa\.me\/\d+/, `wa.me/${cmsWhatsapp}`);
+      });
+    }
+
+    // 2. Sync Ulasan Pelanggan on index.html
+    const testimonialsGrid = document.querySelector("#testimoni .testimonials__grid");
+    if (testimonialsGrid && Array.isArray(cms.reviews) && cms.reviews.length > 0) {
+      testimonialsGrid.innerHTML = cms.reviews
+        .map(
+          (rev) => `
+        <article class="testimonial-card">
+          <div class="testimonial-card__stars" aria-label="5 dari 5 bintang">★★★★★</div>
+          <p class="testimonial-card__quote">“${escapeHtml(rev.quote)}”</p>
+          <div class="testimonial-card__author">
+            <strong>${escapeHtml(rev.author)}</strong>
+            <span>${escapeHtml(rev.area)}</span>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+    }
+
+    // 3. Sync Galeri Foto on galeri.html
+    const isGalleryPage = window.location.pathname.endsWith("galeri.html");
+    const mainGalleryGrid = document.querySelector(".gallery-section .gallery-grid");
+    if (isGalleryPage && mainGalleryGrid && Array.isArray(cms.gallery) && cms.gallery.length > 0) {
+      mainGalleryGrid.innerHTML = cms.gallery
+        .map(
+          (item) => `
+        <button class="gallery-card" type="button" data-caption="${escapeHtml(item.caption)}">
+          <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}" />
+        </button>
+      `
+        )
+        .join("");
+    }
+
+    // 4. Sync Menu & Paket on dedicated menu pages
+    const pageCategoryMap = {
+      "menu-nasi-box.html": "Nasi Box & Harian",
+      "menu-snack-box.html": "Snack Box",
+      "menu-tumpeng.html": "Tumpeng & Ingkung",
+      "menu-hantaran.html": "Hantaran & Prasmanan",
+      "paket-catering.html": "Paket Harian",
+    };
+    const fileName = window.location.pathname.split("/").pop();
+    const pageCategory = pageCategoryMap[fileName];
+    const paketGrid = document.querySelector(".menu-packages-section .paket-grid");
+    if (pageCategory && paketGrid && Array.isArray(cms.packages)) {
+      const matching = cms.packages.filter((p) => p.category === pageCategory && p.active);
+      if (matching.length > 0) {
+        paketGrid.innerHTML = matching
+          .map(
+            (pkg) => `
+          <article class="paket-card">
+            <h3>${escapeHtml(pkg.name)}</h3>
+            <span class="paket-card__subtitle">${escapeHtml(pkg.price || "Menu Paket :")}</span>
+            <ul class="paket-card__list">
+              ${(pkg.items || []).map((it) => `<li>${escapeHtml(it)}</li>`).join("")}
+            </ul>
+            <a
+              href="https://wa.me/${cmsWhatsapp}?text=${encodeURIComponent(
+                `Halo Dapur Ummina, saya ingin tanya pricelist ${pkg.name}.`
+              )}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--sm btn--full"
+            >
+              Tanya Harga via WA
+            </a>
+          </article>
+        `
+          )
+          .join("");
+      }
+    }
+  } catch {
+    // Ignore storage errors and keep static fallback
+  }
+})();
+
 // Scroll-Reveal Entrance Animation for Photos & Cards
 const revealTargets = document.querySelectorAll(
   ".promo-card, .package-tile, .paket-card, .about__image, .testimonial-card, .gallery-card"
@@ -269,7 +373,7 @@ if (orderForm && formFeedback) {
       `• Catatan: ${notes}`,
     ].join("\n");
 
-    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    const waUrl = `https://wa.me/${cmsWhatsapp}?text=${encodeURIComponent(message)}`;
 
     formFeedback.textContent = "Mengalihkan ke WhatsApp dengan detail pesanan Anda...";
     formFeedback.className = "form-feedback form-feedback--success";
