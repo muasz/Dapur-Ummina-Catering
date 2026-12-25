@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Dapur Ummina Catering</title>
+  <link rel="icon" type="image/png" href="assets/images/logo-baru.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="adminSidebar" aria-label="Navigasi Admin">
+      <div class="sidebar__brand">
+        <img
+          src="assets/images/logo-dapur-ummina.png"
+          alt="Dapur Ummina Catering"
+          class="sidebar__logo"
+        />
+        <span class="sidebar__role">Admin Konten (CMS)</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <button class="sidebar__link active" data-tab="overview" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1.5" />
+            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+            <rect x="14" y="12" width="7" height="9" rx="1.5" />
+            <rect x="3" y="16" width="7" height="5" rx="1.5" />
+          </svg>
+          <span>Ringkasan</span>
+        </button>
+
+        <button class="sidebar__link" data-tab="menu" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round" />
+          </svg>
+          <span>Menu &amp; Paket</span>
+        </button>
+
+        <button class="sidebar__link" data-tab="gallery" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          <span>Galeri Foto</span>
+        </button>
+
+        <button class="sidebar__link" data-tab="reviews" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+          <span>Ulasan Pelanggan</span>
+        </button>
+
+        <button class="sidebar__link" data-tab="settings" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Profil &amp; Kontak</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a href="index.html" class="sidebar__view-site">
+          <span>↗</span> Lihat Website Utama
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="admin-main">
+      <!-- Top Header -->
+      <header class="admin-topbar">
+        <div class="admin-topbar__left">
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Buka menu sidebar"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div>
+            <h1 class="page-heading" id="pageHeading">Ringkasan Konten</h1>
+            <p class="page-subheading" id="pageSubheading">
+              Kelola paket menu, galeri foto, ulasan, dan kontak Dapur Ummina
+            </p>
+          </div>
+        </div>
+
+        <div class="admin-topbar__right">
+          <span class="status-pill" title="Data tersimpan di browser lokal; siap disambungkan ke Supabase / CMS">
+            <span class="status-pill__dot"></span>
+            Mode Preview Lokal
+          </span>
+        </div>
+      </header>
+
+      <!-- Tab 1: Overview -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-card__label">Total Paket Menu</span>
+            <strong class="kpi-card__value" id="kpiPackages">0</strong>
+            <span class="kpi-card__meta" id="kpiPackagesActive">0 paket aktif</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Foto Galeri</span>
+            <strong class="kpi-card__value" id="kpiGallery">0</strong>
+            <span class="kpi-card__meta">Dokumentasi sajian asli</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Ulasan Pelanggan</span>
+            <strong class="kpi-card__value" id="kpiReviews">0</strong>
+            <span class="kpi-card__meta">Ditampilkan di halaman Home</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">WhatsApp Admin</span>
+            <strong class="kpi-card__value kpi-card__value--sm" id="kpiPhone">0878-9188-2663</strong>
+            <span class="kpi-card__meta">Tujuan form &amp; tombol Tanya Menu</span>
+          </article>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card__head">
+            <div>
+              <h2>Aksi Cepat Admin</h2>
+              <p>Pilih menu yang ingin langsung diperbarui pada website Dapur Ummina.</p>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <button type="button" class="quick-action-btn" data-go-tab="menu" data-open-modal="package">
+              <strong>+ Tambah Paket Menu</strong>
+              <span>Nasi Box, Snack Box, Tumpeng, Hantaran, atau Harian</span>
+            </button>
+            <button type="button" class="quick-action-btn" data-go-tab="gallery" data-open-modal="gallery">
+              <strong>+ Upload Foto Galeri</strong>
+              <span>Tambahkan foto masakan terbaru ke halaman Galeri</span>
+            </button>
+            <button type="button" class="quick-action-btn" data-go-tab="reviews" data-open-modal="review">
+              <strong>+ Tambah Ulasan Pelanggan</strong>
+              <span>Perbarui testimoni klien dari Kulon Progo, Sleman, &amp; Jogja</span>
+            </button>
+            <button type="button" class="quick-action-btn" data-go-tab="settings">
+              <strong>✎ Edit Alamat &amp; WhatsApp</strong>
+              <span>Ubah nomor WA admin, link Maps, dan media sosial</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="info-banner">
+          <strong>Catatan Pengelolaan:</strong> Perubahan yang Anda lakukan di panel ini langsung
+          tersimpan di penyimpanan lokal browser (<em>LocalStorage</em>) untuk simulasi. Saat siap
+          dipakai tim admin secara online di GitHub Pages, data ini tinggal dihubungkan ke
+          <strong>Supabase</strong> atau <strong>Google Sheets</strong>.
+        </div>
+      </section>
+
+      <!-- Tab 2: Menu & Paket -->
+      <section class="tab-panel" id="tab-menu">
+        <div class="panel-toolbar">
+          <div class="filter-pills" id="packageCategoryFilters">
+            <button type="button" class="pill active" data-category="all">Semua</button>
+            <button type="button" class="pill" data-category="Nasi Box & Harian">Nasi Box &amp; Harian</button>
+            <button type="button" class="pill" data-category="Snack Box">Snack Box</button>
+            <button type="button" class="pill" data-category="Tumpeng & Ingkung">Tumpeng &amp; Ingkung</button>
+            <button type="button" class="pill" data-category="Hantaran & Prasmanan">Hantaran &amp; Prasmanan</button>
+            <button type="button" class="pill" data-category="Paket Harian">Paket Harian</button>
+          </div>
+
+          <button type="button" class="btn btn--primary" id="addPackageBtn">+ Tambah Paket</button>
+        </div>
+
+        <div class="packages-admin-grid" id="packagesAdminGrid"></div>
+      </section>
+
+      <!-- Tab 3: Galeri Foto -->
+      <section class="tab-panel" id="tab-gallery">
+        <div class="panel-toolbar">
+          <div class="filter-pills" id="galleryCategoryFilters">
+            <button type="button" class="pill active" data-category="all">Semua Foto</button>
+            <button type="button" class="pill" data-category="Nasi Box">Nasi Box</button>
+            <button type="button" class="pill" data-category="Snack Box">Snack Box</button>
+            <button type="button" class="pill" data-category="Tumpeng">Tumpeng</button>
+            <button type="button" class="pill" data-category="Prasmanan">Prasmanan</button>
+          </div>
+
+          <button type="button" class="btn btn--primary" id="addGalleryBtn">+ Tambah Foto</button>
+        </div>
+
+        <div class="gallery-admin-grid" id="galleryAdminGrid"></div>
+      </section>
+
+      <!-- Tab 4: Ulasan Pelanggan -->
+      <section class="tab-panel" id="tab-reviews">
+        <div class="panel-toolbar">
+          <p class="toolbar-note">Kelola testimoni yang tampil di bagian Ulasan Pelanggan.</p>
+          <button type="button" class="btn btn--primary" id="addReviewBtn">+ Tambah Ulasan</button>
+        </div>
+
+        <div class="reviews-admin-grid" id="reviewsAdminGrid"></div>
+      </section>
+
+      <!-- Tab 5: Profil & Kontak -->
+      <section class="tab-panel" id="tab-settings">
+        <form class="panel-card settings-form" id="settingsForm">
+          <div class="panel-card__head">
+            <div>
+              <h2>Informasi Usaha &amp; Kontak Resmi</h2>
+              <p>Data utama yang tampil di header, kontak, peta lokasi, dan footer website.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="setBrandName">Nama Usaha</label>
+              <input type="text" id="setBrandName" required />
+            </div>
+            <div class="form-group">
+              <label for="setWhatsapp">Nomor WhatsApp Admin (Format 62...)</label>
+              <input type="text" id="setWhatsapp" required />
+            </div>
+            <div class="form-group form-group--full">
+              <label for="setAddress">Alamat Lengkap Dapur</label>
+              <textarea id="setAddress" rows="2" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="setMapsUrl">Link Google Maps</label>
+              <input type="url" id="setMapsUrl" required />
+            </div>
+            <div class="form-group">
+              <label for="setCoverage">Area Layanan</label>
+              <input type="text" id="setCoverage" required />
+            </div>
+            <div class="form-group">
+              <label for="setInstagram">Username Instagram</label>
+              <input type="text" id="setInstagram" required />
+            </div>
+            <div class="form-group">
+              <label for="setFacebook">Nama / Halaman Facebook</label>
+              <input type="text" id="setFacebook" required />
+            </div>
+          </div>
+
+          <div class="settings-form__actions">
+            <button type="button" class="btn btn--outline" id="resetDataBtn">
+              Reset Semua Data Awal
+            </button>
+            <button type="submit" class="btn btn--primary">Simpan Perubahan</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <!-- Modal: Tambah / Edit Paket -->
+  <div class="modal" id="packageModal" hidden role="dialog" aria-modal="true" aria-labelledby="packageModalTitle">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h3 id="packageModalTitle">Tambah Paket Menu</h3>
+        <button type="button" class="modal__close" data-close-modal="packageModal">&times;</button>
+      </div>
+      <form id="packageForm">
+        <input type="hidden" id="pkgId" />
+        <div class="form-group">
+          <label for="pkgName">Nama Paket</label>
+          <input type="text" id="pkgName" placeholder="Contoh: MENU PAKET A" required />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="pkgCategory">Kategori</label>
+            <select id="pkgCategory" required>
+              <option value="Nasi Box & Harian">Nasi Box &amp; Harian</option>
+              <option value="Snack Box">Snack Box</option>
+              <option value="Tumpeng & Ingkung">Tumpeng &amp; Ingkung</option>
+              <option value="Hantaran & Prasmanan">Hantaran &amp; Prasmanan</option>
+              <option value="Paket Harian">Paket Harian</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pkgPrice">Keterangan Harga</label>
+            <input type="text" id="pkgPrice" placeholder="Contoh: Tanya Pricelist via WA" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="pkgItems">Daftar Isi Lauk (pisahkan tiap baris dengan Enter)</label>
+          <textarea
+            id="pkgItems"
+            rows="4"
+            placeholder="Nasi Putih Pulen&#10;Ayam Goreng Kremes&#10;Orek Tempe & Tahu"
+            required
+          ></textarea>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" data-close-modal="packageModal">Batal</button>
+          <button type="submit" class="btn btn--primary">Simpan Paket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Tambah Foto Galeri -->
+  <div class="modal" id="galleryModal" hidden role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h3 id="galleryModalTitle">Tambah Foto Galeri</h3>
+        <button type="button" class="modal__close" data-close-modal="galleryModal">&times;</button>
+      </div>
+      <form id="galleryForm">
+        <div class="form-group">
+          <label for="galFile">Pilih File Foto (dari komputer/HP)</label>
+          <input type="file" id="galFile" accept="image/*" required />
+        </div>
+        <div class="form-group">
+          <label for="galCategory">Kategori Foto</label>
+          <select id="galCategory" required>
+            <option value="Nasi Box">Nasi Box</option>
+            <option value="Snack Box">Snack Box</option>
+            <option value="Tumpeng">Tumpeng</option>
+            <option value="Prasmanan">Prasmanan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="galCaption">Keterangan / Caption Foto</label>
+          <input type="text" id="galCaption" placeholder="Contoh: Nasi Box Ayam Kremes — Dapur Ummina" required />
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" data-close-modal="galleryModal">Batal</button>
+          <button type="submit" class="btn btn--primary">Tambahkan ke Galeri</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Tambah / Edit Ulasan -->
+  <div class="modal" id="reviewModal" hidden role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h3 id="reviewModalTitle">Tambah Ulasan Pelanggan</h3>
+        <button type="button" class="modal__close" data-close-modal="reviewModal">&times;</button>
+      </div>
+      <form id="reviewForm">
+        <input type="hidden" id="revId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="revAuthor">Nama / Keterangan Klien</label>
+            <input type="text" id="revAuthor" placeholder="Contoh: Pelanggan Rapat & Kantor" required />
+          </div>
+          <div class="form-group">
+            <label for="revArea">Asal Area / Acara</label>
+            <input type="text" id="revArea" placeholder="Contoh: Area Kulon Progo" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="revQuote">Isi Ulasan</label>
+          <textarea id="revQuote" rows="3" placeholder="Tulis testimoni pelanggan..." required></textarea>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" data-close-modal="reviewModal">Batal</button>
+          <button type="submit" class="btn btn--primary">Simpan Ulasan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
