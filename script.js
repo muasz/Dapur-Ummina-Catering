@@ -172,10 +172,10 @@ function escapeHtml(str) {
         .join("");
     }
 
-    // 3. Sync Galeri Foto on galeri.html
-    const isGalleryPage = window.location.pathname.endsWith("galeri.html");
+    // 3. Sync Galeri Foto on galeri.html (supports cleanUrls on Vercel)
+    const currentSlug = window.location.pathname.split("/").pop().replace(/\.html$/, "");
     const mainGalleryGrid = document.querySelector(".gallery-section .gallery-grid");
-    if (isGalleryPage && mainGalleryGrid && Array.isArray(cms.gallery) && cms.gallery.length > 0) {
+    if (currentSlug === "galeri" && mainGalleryGrid && Array.isArray(cms.gallery) && cms.gallery.length > 0) {
       mainGalleryGrid.innerHTML = cms.gallery
         .map(
           (item) => `
@@ -187,16 +187,15 @@ function escapeHtml(str) {
         .join("");
     }
 
-    // 4. Sync Menu & Paket on dedicated menu pages
+    // 4. Sync Menu & Paket on dedicated menu pages (supports cleanUrls on Vercel)
     const pageCategoryMap = {
-      "menu-nasi-box.html": "Nasi Box & Harian",
-      "menu-snack-box.html": "Snack Box",
-      "menu-tumpeng.html": "Tumpeng & Ingkung",
-      "menu-hantaran.html": "Hantaran & Prasmanan",
-      "paket-catering.html": "Paket Harian",
+      "menu-nasi-box": "Nasi Box & Harian",
+      "menu-snack-box": "Snack Box",
+      "menu-tumpeng": "Tumpeng & Ingkung",
+      "menu-hantaran": "Hantaran & Prasmanan",
+      "paket-catering": "Paket Harian",
     };
-    const fileName = window.location.pathname.split("/").pop();
-    const pageCategory = pageCategoryMap[fileName];
+    const pageCategory = pageCategoryMap[currentSlug];
     const paketGrid = document.querySelector(".menu-packages-section .paket-grid");
     if (pageCategory && paketGrid && Array.isArray(cms.packages)) {
       const matching = cms.packages.filter((p) => p.category === pageCategory && p.active);
