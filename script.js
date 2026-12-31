@@ -249,8 +249,17 @@ function applyCMSData(cms) {
 }
 
 async function syncFromSupabase() {
+  const finishLoading = () => {
+    document.documentElement.classList.remove("cms-loading");
+  };
+  const safetyTimer = setTimeout(finishLoading, 1800);
+
   const sb = window.DAPUR_UMMINA_SUPABASE?.getClient();
-  if (!sb) return;
+  if (!sb) {
+    clearTimeout(safetyTimer);
+    finishLoading();
+    return;
+  }
 
   try {
     const currentSlug = window.location.pathname.split("/").pop().replace(/\.html$/, "");
@@ -286,6 +295,9 @@ async function syncFromSupabase() {
     });
   } catch {
     // Keep static HTML fallback if offline
+  } finally {
+    clearTimeout(safetyTimer);
+    finishLoading();
   }
 }
 

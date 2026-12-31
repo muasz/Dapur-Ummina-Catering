@@ -1698,6 +1698,18 @@ p {
   transform: translateY(0) scale(1);
 }
 
+.cms-loading .paket-grid,
+.cms-loading .gallery-section .gallery-grid,
+.cms-loading #testimoni .testimonials__grid {
+  opacity: 0;
+}
+
+.paket-grid,
+.gallery-section .gallery-grid,
+#testimoni .testimonials__grid {
+  transition: opacity 0.25s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .collage-backdrop,
   .collage-img--left,
