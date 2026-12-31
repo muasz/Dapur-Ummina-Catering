@@ -14,7 +14,37 @@
   <link rel="stylesheet" href="admin.css" />
 </head>
 <body>
-  <div class="admin-layout">
+  <!-- Login Gate (Supabase Auth) -->
+  <div class="login-gate" id="loginGate">
+    <div class="login-card">
+      <img
+        src="assets/images/logo-dapur-ummina.png"
+        alt="Dapur Ummina Catering"
+        class="login-card__logo"
+      />
+      <h1>Login Admin Panel</h1>
+      <p>Masuk menggunakan akun admin Dapur Ummina untuk mengelola menu, galeri, dan ulasan.</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email Admin</label>
+          <input type="email" id="loginEmail" placeholder="admin@dapurummina.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Masukkan password" required />
+        </div>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button type="submit" class="btn btn--primary btn--full" id="loginSubmitBtn">
+          Masuk Dashboard
+        </button>
+      </form>
+
+      <a href="index.html" class="login-card__back">&larr; Kembali ke Website Utama</a>
+    </div>
+  </div>
+
+  <div class="admin-layout" id="adminLayout" hidden>
     <!-- Mobile Sidebar Backdrop -->
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
@@ -76,6 +106,9 @@
         <a href="index.html" class="sidebar__view-site">
           <span>↗</span> Lihat Website Utama
         </a>
+        <button type="button" class="sidebar__logout" id="logoutBtn">
+          Keluar (Logout)
+        </button>
       </div>
     </aside>
 
@@ -103,9 +136,9 @@
         </div>
 
         <div class="admin-topbar__right">
-          <span class="status-pill" title="Data tersimpan di browser lokal; siap disambungkan ke Supabase / CMS">
+          <span class="status-pill" id="connectionPill" title="Terhubung ke database online Supabase">
             <span class="status-pill__dot"></span>
-            Mode Preview Lokal
+            Terhubung ke Supabase
           </span>
         </div>
       </header>
@@ -164,10 +197,9 @@
         </div>
 
         <div class="info-banner">
-          <strong>Catatan Pengelolaan:</strong> Perubahan yang Anda lakukan di panel ini langsung
-          tersimpan di penyimpanan lokal browser (<em>LocalStorage</em>) untuk simulasi. Saat siap
-          dipakai tim admin secara online di GitHub Pages, data ini tinggal dihubungkan ke
-          <strong>Supabase</strong> atau <strong>Google Sheets</strong>.
+          <strong>Terhubung ke Supabase:</strong> Setiap perubahan yang Anda simpan di panel ini
+          langsung masuk ke database online dan otomatis tampil di website utama untuk semua
+          pengunjung.
         </div>
       </section>
 
@@ -381,6 +413,8 @@
   <!-- Toast Notification -->
   <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

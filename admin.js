@@ -1,161 +1,9 @@
-const STORAGE_KEY = "dapur_ummina_cms_v1";
+const sb = window.DAPUR_UMMINA_SUPABASE?.getClient();
 
-const DEFAULT_DATA = {
-  packages: [
-    {
-      id: "pkg-1",
-      name: "MENU PAKET A",
-      category: "Nasi Box & Harian",
-      price: "Tanya Pricelist via WA",
-      active: true,
-      items: [
-        "Nasi Putih Pulen",
-        "Ayam Goreng Kremes / Ungkep",
-        "Orek Tempe & Tahu",
-        "Oseng Buncis / Sayur Segar",
-        "Sambal Terasi & Kerupuk",
-      ],
-    },
-    {
-      id: "pkg-2",
-      name: "MENU PAKET B",
-      category: "Nasi Box & Harian",
-      price: "Tanya Pricelist via WA",
-      active: true,
-      items: [
-        "Nasi Putih Pulen",
-        "Ayam Bakar / Ayam Bacem",
-        "Mie Goreng Jawa",
-        "Lalapan Segar",
-        "Sambal Bajak & Kerupuk",
-      ],
-    },
-    {
-      id: "pkg-3",
-      name: "SNACK PAKET HEMAT",
-      category: "Snack Box",
-      price: "Tanya Pricelist via WA",
-      active: true,
-      items: [
-        "1 Kue Basah Manis (Kue Lumpur / Bolu Kukus)",
-        "1 Gorengan Gurih (Risoles / Pastel)",
-        "1 Kue Tradisional (Lemper / Nagasari)",
-        "Air Mineral Gelas",
-      ],
-    },
-    {
-      id: "pkg-4",
-      name: "TUMPENG KUNING 10–15 PORSI",
-      category: "Tumpeng & Ingkung",
-      price: "Tanya Pricelist via WA",
-      active: true,
-      items: [
-        "Nasi Kuning Gurih Bentuk Kerucut",
-        "Ayam Goreng Lengkuas / Ayam Bakar",
-        "Perkedel Kentang & Telur Balado",
-        "Urap Sayur, Sambal & Hiasan Tampah",
-      ],
-    },
-    {
-      id: "pkg-5",
-      name: "HANTARAN PERNIKAHAN",
-      category: "Hantaran & Prasmanan",
-      price: "Mulai Rp 1 Jutaan (Full Nampan)",
-      active: true,
-      items: [
-        "Paket Hantaran Calon Pengantin",
-        "Isian Penuh Nampan & Tertata Cantik",
-        "Bebas Pilih Isian Masakan / Kue",
-        "Siap Serah Terima untuk Keluarga",
-      ],
-    },
-    {
-      id: "pkg-6",
-      name: "Menu Harian (Senin)",
-      category: "Paket Harian",
-      price: "Tanya Pricelist via WA",
-      active: true,
-      items: [
-        "Nasi Putih Pulen",
-        "Ayam Goreng Kremes",
-        "Oseng Buncis Wortel",
-        "Tempe / Tahu Bacem & Sambal",
-      ],
-    },
-  ],
-  gallery: [
-    {
-      id: "gal-1",
-      src: "assets/images/nasi-box-1.webp",
-      category: "Nasi Box",
-      caption: "Nasi Box Ayam Goreng & Buah Jeruk — Dapur Ummina",
-    },
-    {
-      id: "gal-2",
-      src: "assets/images/nasi-box-4.webp",
-      category: "Nasi Box",
-      caption: "Nasi Box Ayam Kremes, Daun Pisang & Bihun — Dapur Ummina",
-    },
-    {
-      id: "gal-3",
-      src: "assets/images/snack-box-1.webp",
-      category: "Snack Box",
-      caption: "Snack Box Kue Basah & Camilan — Dapur Ummina",
-    },
-    {
-      id: "gal-4",
-      src: "assets/images/snack-table-1.jpg",
-      category: "Snack Box",
-      caption: "Prasmanan Snack, Brownies, Puding & Kue Tradisional — Dapur Ummina",
-    },
-    {
-      id: "gal-5",
-      src: "assets/images/menu-tumpeng.jpg",
-      category: "Tumpeng",
-      caption: "Tumpeng Kuning Tradisional — Dapur Ummina",
-    },
-    {
-      id: "gal-6",
-      src: "assets/images/tumpeng-ulang-tahun.jpg",
-      category: "Tumpeng",
-      caption: "Tumpeng Tasyakuran Ulang Tahun — Dapur Ummina",
-    },
-    {
-      id: "gal-7",
-      src: "assets/images/prasmanan-1.jpg",
-      category: "Prasmanan",
-      caption: "Prasmanan Pernikahan & Acara Lengkap — Dapur Ummina",
-    },
-    {
-      id: "gal-8",
-      src: "assets/images/prasmanan-3.jpg",
-      category: "Prasmanan",
-      caption: "Rendang Daging Sapi Spesial — Dapur Ummina",
-    },
-  ],
-  reviews: [
-    {
-      id: "rev-1",
-      author: "Pelanggan Rapat & Kantor",
-      area: "Area Depok, Sleman",
-      quote:
-        "Nasi box olahan ayam dan nasi liwetnya selalu jadi andalan kalau ada rapat di Sleman. Rasanya pas masakan rumahan, porsinya mengenyangkan.",
-    },
-    {
-      id: "rev-2",
-      author: "Keluarga Acara Lamaran",
-      area: "Yogyakarta",
-      quote:
-        "Pesan paket hantaran pernikahan di Dapur Ummina isiannya penuh nampan, penataannya cantik, dan bisa pilih isian sesuai keinginan keluarga.",
-    },
-    {
-      id: "rev-3",
-      author: "Pelanggan Syukuran",
-      area: "Area Kulon Progo",
-      quote:
-        "Tumpeng dan ater-ater ayamnya mantap banget untuk acara syukuran di Kulon Progo. Adminnya ramah diajak diskusi soal bujet.",
-    },
-  ],
+let state = {
+  packages: [],
+  gallery: [],
+  reviews: [],
   settings: {
     brandName: "Dapur Ummina Catering",
     whatsapp: "6287891882663",
@@ -168,24 +16,8 @@ const DEFAULT_DATA = {
   },
 };
 
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(DEFAULT_DATA);
-    const parsed = JSON.parse(raw);
-    return { ...structuredClone(DEFAULT_DATA), ...parsed };
-  } catch {
-    return structuredClone(DEFAULT_DATA);
-  }
-}
-
-let state = loadState();
 let packageFilter = "all";
 let galleryFilter = "all";
-
-function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-}
 
 // Toast helper
 const toastEl = document.getElementById("adminToast");
@@ -195,8 +27,103 @@ function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
 }
+
+// Auth Elements
+const loginGate = document.getElementById("loginGate");
+const adminLayout = document.getElementById("adminLayout");
+const loginForm = document.getElementById("loginForm");
+const loginError = document.getElementById("loginError");
+const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+
+function showDashboard(isAuthed) {
+  if (loginGate) loginGate.hidden = isAuthed;
+  if (adminLayout) adminLayout.hidden = !isAuthed;
+}
+
+async function loadFromSupabase() {
+  if (!sb) {
+    showToast("Gagal memuat library Supabase.");
+    return;
+  }
+
+  const [pkgRes, galRes, revRes, setRes] = await Promise.all([
+    sb.from("packages").select("*").order("created_at", { ascending: false }),
+    sb.from("gallery").select("*").order("created_at", { ascending: false }),
+    sb.from("reviews").select("*").order("created_at", { ascending: false }),
+    sb.from("settings").select("*").eq("id", "main").maybeSingle(),
+  ]);
+
+  if (pkgRes.data) state.packages = pkgRes.data;
+  if (galRes.data) state.gallery = galRes.data;
+  if (revRes.data) state.reviews = revRes.data;
+  if (setRes.data) {
+    state.settings = {
+      brandName: setRes.data.brand_name,
+      whatsapp: setRes.data.whatsapp,
+      address: setRes.data.address,
+      mapsUrl: setRes.data.maps_url,
+      coverage: setRes.data.coverage,
+      instagram: setRes.data.instagram,
+      facebook: setRes.data.facebook,
+    };
+  }
+
+  renderAll();
+}
+
+async function initAuth() {
+  if (!sb) {
+    if (loginError) loginError.textContent = "Koneksi Supabase gagal dimuat. Coba refresh halaman.";
+    return;
+  }
+
+  const { data } = await sb.auth.getSession();
+  const isAuthed = Boolean(data?.session);
+  showDashboard(isAuthed);
+  if (isAuthed) {
+    await loadFromSupabase();
+  }
+
+  sb.auth.onAuthStateChange(async (_event, session) => {
+    const authed = Boolean(session);
+    showDashboard(authed);
+    if (authed) {
+      await loadFromSupabase();
+    }
+  });
+}
+
+loginForm?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!sb) return;
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  loginError.textContent = "";
+  loginSubmitBtn.disabled = true;
+  loginSubmitBtn.textContent = "Memeriksa...";
+
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+
+  loginSubmitBtn.disabled = false;
+  loginSubmitBtn.textContent = "Masuk Dashboard";
+
+  if (error) {
+    loginError.textContent = "Email atau password salah. Silakan coba lagi.";
+    return;
+  }
+
+  showToast("Berhasil masuk ke Admin Panel.");
+});
+
+logoutBtn?.addEventListener("click", async () => {
+  if (!sb) return;
+  await sb.auth.signOut();
+  showToast("Anda telah keluar dari Admin Panel.");
+});
 
 // Tab switching & Mobile Sidebar
 const tabTitles = {
@@ -270,6 +197,14 @@ document.querySelectorAll(".modal").forEach((modal) => {
   });
 });
 
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 // Render KPIs
 function renderOverview() {
   const activeCount = state.packages.filter((p) => p.active).length;
@@ -295,15 +230,15 @@ function renderPackages() {
       (pkg) => `
     <article class="admin-pkg-card ${pkg.active ? "" : "is-hidden"}">
       <div class="admin-pkg-card__top">
-        <span class="cat-badge">${pkg.category}</span>
+        <span class="cat-badge">${escapeHtml(pkg.category)}</span>
         <span class="status-badge ${pkg.active ? "status-badge--active" : "status-badge--hidden"}">
           ${pkg.active ? "Aktif" : "Disembunyikan"}
         </span>
       </div>
-      <h3>${pkg.name}</h3>
-      <div class="admin-pkg-card__price">${pkg.price}</div>
+      <h3>${escapeHtml(pkg.name)}</h3>
+      <div class="admin-pkg-card__price">${escapeHtml(pkg.price)}</div>
       <ul class="admin-pkg-card__list">
-        ${pkg.items.map((item) => `<li>${item}</li>`).join("")}
+        ${(pkg.items || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
       </ul>
       <div class="admin-card-actions">
         <button type="button" class="btn btn--outline btn--sm" data-edit-pkg="${pkg.id}">Edit</button>
@@ -342,7 +277,7 @@ function openPackageModal(pkgId = null) {
       document.getElementById("pkgName").value = pkg.name;
       document.getElementById("pkgCategory").value = pkg.category;
       document.getElementById("pkgPrice").value = pkg.price;
-      document.getElementById("pkgItems").value = pkg.items.join("\n");
+      document.getElementById("pkgItems").value = (pkg.items || []).join("\n");
     }
   }
   openModal("packageModal");
@@ -350,8 +285,10 @@ function openPackageModal(pkgId = null) {
 
 document.getElementById("addPackageBtn")?.addEventListener("click", () => openPackageModal());
 
-document.getElementById("packageForm")?.addEventListener("submit", (e) => {
+document.getElementById("packageForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (!sb) return;
+
   const id = document.getElementById("pkgId").value;
   const name = document.getElementById("pkgName").value.trim();
   const category = document.getElementById("pkgCategory").value;
@@ -363,13 +300,14 @@ document.getElementById("packageForm")?.addEventListener("submit", (e) => {
     .filter(Boolean);
 
   if (id) {
-    const idx = state.packages.findIndex((p) => p.id === id);
-    if (idx !== -1) {
-      state.packages[idx] = { ...state.packages[idx], name, category, price, items };
-    }
+    const { error } = await sb
+      .from("packages")
+      .update({ name, category, price, items })
+      .eq("id", id);
+    if (error) return showToast(`Gagal menyimpan: ${error.message}`);
     showToast("Paket menu berhasil diperbarui.");
   } else {
-    state.packages.unshift({
+    const { error } = await sb.from("packages").insert({
       id: `pkg-${Date.now()}`,
       name,
       category,
@@ -377,34 +315,35 @@ document.getElementById("packageForm")?.addEventListener("submit", (e) => {
       active: true,
       items,
     });
+    if (error) return showToast(`Gagal menambah paket: ${error.message}`);
     showToast("Paket menu baru berhasil ditambahkan.");
   }
 
-  saveState();
-  renderAll();
   closeModal("packageModal");
+  await loadFromSupabase();
 });
 
-document.getElementById("packagesAdminGrid")?.addEventListener("click", (e) => {
+document.getElementById("packagesAdminGrid")?.addEventListener("click", async (e) => {
   const editId = e.target.dataset.editPkg;
   const toggleId = e.target.dataset.togglePkg;
   const delId = e.target.dataset.delPkg;
 
   if (editId) openPackageModal(editId);
-  if (toggleId) {
+  if (toggleId && sb) {
     const pkg = state.packages.find((p) => p.id === toggleId);
     if (pkg) {
-      pkg.active = !pkg.active;
-      saveState();
-      renderAll();
-      showToast(pkg.active ? "Paket ditampilkan." : "Paket disembunyikan.");
+      const nextActive = !pkg.active;
+      const { error } = await sb.from("packages").update({ active: nextActive }).eq("id", toggleId);
+      if (error) return showToast(`Gagal mengubah status: ${error.message}`);
+      showToast(nextActive ? "Paket ditampilkan." : "Paket disembunyikan.");
+      await loadFromSupabase();
     }
   }
-  if (delId) {
-    state.packages = state.packages.filter((p) => p.id !== delId);
-    saveState();
-    renderAll();
+  if (delId && sb) {
+    const { error } = await sb.from("packages").delete().eq("id", delId);
+    if (error) return showToast(`Gagal menghapus: ${error.message}`);
     showToast("Paket menu dihapus.");
+    await loadFromSupabase();
   }
 });
 
@@ -422,10 +361,10 @@ function renderGallery() {
     .map(
       (item) => `
     <article class="admin-gal-card">
-      <img src="${item.src}" alt="${item.caption}" />
+      <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}" />
       <div class="admin-gal-card__body">
-        <span class="cat-badge">${item.category}</span>
-        <p class="admin-gal-card__caption">${item.caption}</p>
+        <span class="cat-badge">${escapeHtml(item.category)}</span>
+        <p class="admin-gal-card__caption">${escapeHtml(item.caption)}</p>
         <div class="admin-card-actions">
           <button type="button" class="btn btn--danger btn--sm" data-del-gal="${item.id}">
             Hapus Foto
@@ -453,37 +392,68 @@ document.getElementById("addGalleryBtn")?.addEventListener("click", () => {
   openModal("galleryModal");
 });
 
-document.getElementById("galleryForm")?.addEventListener("submit", (e) => {
+document.getElementById("galleryForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (!sb) return;
+
   const fileInput = document.getElementById("galFile");
   const category = document.getElementById("galCategory").value;
   const caption = document.getElementById("galCaption").value.trim();
   const file = fileInput.files?.[0];
   if (!file) return;
 
-  const reader = new FileReader();
-  reader.onload = () => {
-    state.gallery.unshift({
-      id: `gal-${Date.now()}`,
-      src: reader.result,
-      category,
-      caption,
-    });
-    saveState();
-    renderAll();
-    closeModal("galleryModal");
-    showToast("Foto baru berhasil ditambahkan ke galeri.");
-  };
-  reader.readAsDataURL(file);
+  const submitBtn = e.target.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Mengunggah...";
+
+  const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+  const filePath = `gal-${Date.now()}.${ext}`;
+
+  const { error: uploadError } = await sb.storage
+    .from("catering-images")
+    .upload(filePath, file, { cacheControl: "31536000", upsert: false });
+
+  if (uploadError) {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Tambahkan ke Galeri";
+    return showToast(`Gagal upload foto: ${uploadError.message}`);
+  }
+
+  const { data: urlData } = sb.storage.from("catering-images").getPublicUrl(filePath);
+  const publicUrl = urlData?.publicUrl || "";
+
+  const { error: insertError } = await sb.from("gallery").insert({
+    id: `gal-${Date.now()}`,
+    src: publicUrl,
+    category,
+    caption,
+  });
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = "Tambahkan ke Galeri";
+
+  if (insertError) return showToast(`Gagal menyimpan data galeri: ${insertError.message}`);
+
+  closeModal("galleryModal");
+  showToast("Foto baru berhasil diunggah ke galeri.");
+  await loadFromSupabase();
 });
 
-document.getElementById("galleryAdminGrid")?.addEventListener("click", (e) => {
+document.getElementById("galleryAdminGrid")?.addEventListener("click", async (e) => {
   const delId = e.target.dataset.delGal;
-  if (!delId) return;
-  state.gallery = state.gallery.filter((g) => g.id !== delId);
-  saveState();
-  renderAll();
+  if (!delId || !sb) return;
+
+  const item = state.gallery.find((g) => g.id === delId);
+  const { error } = await sb.from("gallery").delete().eq("id", delId);
+  if (error) return showToast(`Gagal menghapus foto: ${error.message}`);
+
+  if (item?.src && item.src.includes("/catering-images/")) {
+    const fileName = item.src.split("/catering-images/").pop();
+    if (fileName) await sb.storage.from("catering-images").remove([fileName]);
+  }
+
   showToast("Foto dihapus dari galeri.");
+  await loadFromSupabase();
 });
 
 // Render Reviews
@@ -495,10 +465,10 @@ function renderReviews() {
     .map(
       (rev) => `
     <article class="admin-rev-card">
-      <p class="admin-rev-card__quote">“${rev.quote}”</p>
+      <p class="admin-rev-card__quote">“${escapeHtml(rev.quote)}”</p>
       <div class="admin-rev-card__author">
-        <strong>${rev.author}</strong>
-        <span>${rev.area}</span>
+        <strong>${escapeHtml(rev.author)}</strong>
+        <span>${escapeHtml(rev.area)}</span>
       </div>
       <div class="admin-card-actions">
         <button type="button" class="btn btn--outline btn--sm" data-edit-rev="${rev.id}">Edit</button>
@@ -531,36 +501,40 @@ function openReviewModal(revId = null) {
 
 document.getElementById("addReviewBtn")?.addEventListener("click", () => openReviewModal());
 
-document.getElementById("reviewForm")?.addEventListener("submit", (e) => {
+document.getElementById("reviewForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (!sb) return;
+
   const id = document.getElementById("revId").value;
   const author = document.getElementById("revAuthor").value.trim();
   const area = document.getElementById("revArea").value.trim();
   const quote = document.getElementById("revQuote").value.trim();
 
   if (id) {
-    const idx = state.reviews.findIndex((r) => r.id === id);
-    if (idx !== -1) state.reviews[idx] = { id, author, area, quote };
+    const { error } = await sb.from("reviews").update({ author, area, quote }).eq("id", id);
+    if (error) return showToast(`Gagal menyimpan: ${error.message}`);
     showToast("Ulasan pelanggan diperbarui.");
   } else {
-    state.reviews.unshift({ id: `rev-${Date.now()}`, author, area, quote });
+    const { error } = await sb
+      .from("reviews")
+      .insert({ id: `rev-${Date.now()}`, author, area, quote });
+    if (error) return showToast(`Gagal menambah ulasan: ${error.message}`);
     showToast("Ulasan pelanggan ditambahkan.");
   }
 
-  saveState();
-  renderAll();
   closeModal("reviewModal");
+  await loadFromSupabase();
 });
 
-document.getElementById("reviewsAdminGrid")?.addEventListener("click", (e) => {
+document.getElementById("reviewsAdminGrid")?.addEventListener("click", async (e) => {
   const editId = e.target.dataset.editRev;
   const delId = e.target.dataset.delRev;
   if (editId) openReviewModal(editId);
-  if (delId) {
-    state.reviews = state.reviews.filter((r) => r.id !== delId);
-    saveState();
-    renderAll();
+  if (delId && sb) {
+    const { error } = await sb.from("reviews").delete().eq("id", delId);
+    if (error) return showToast(`Gagal menghapus ulasan: ${error.message}`);
     showToast("Ulasan pelanggan dihapus.");
+    await loadFromSupabase();
   }
 });
 
@@ -576,27 +550,32 @@ function renderSettings() {
   document.getElementById("setFacebook").value = s.facebook;
 }
 
-document.getElementById("settingsForm")?.addEventListener("submit", (e) => {
+document.getElementById("settingsForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
-  state.settings = {
-    brandName: document.getElementById("setBrandName").value.trim(),
+  if (!sb) return;
+
+  const payload = {
+    id: "main",
+    brand_name: document.getElementById("setBrandName").value.trim(),
     whatsapp: document.getElementById("setWhatsapp").value.trim(),
     address: document.getElementById("setAddress").value.trim(),
-    mapsUrl: document.getElementById("setMapsUrl").value.trim(),
+    maps_url: document.getElementById("setMapsUrl").value.trim(),
     coverage: document.getElementById("setCoverage").value.trim(),
     instagram: document.getElementById("setInstagram").value.trim(),
     facebook: document.getElementById("setFacebook").value.trim(),
+    updated_at: new Date().toISOString(),
   };
-  saveState();
-  renderOverview();
-  showToast("Pengaturan profil & kontak disimpan.");
+
+  const { error } = await sb.from("settings").upsert(payload);
+  if (error) return showToast(`Gagal menyimpan pengaturan: ${error.message}`);
+
+  showToast("Pengaturan profil & kontak disimpan ke Supabase.");
+  await loadFromSupabase();
 });
 
 document.getElementById("resetDataBtn")?.addEventListener("click", () => {
-  localStorage.removeItem(STORAGE_KEY);
-  state = structuredClone(DEFAULT_DATA);
-  renderAll();
-  showToast("Seluruh data dikembalikan ke pengaturan awal.");
+  loadFromSupabase();
+  showToast("Data dimuat ulang dari database Supabase.");
 });
 
 function renderAll() {
@@ -607,4 +586,4 @@ function renderAll() {
   renderSettings();
 }
 
-renderAll();
+initAuth();
