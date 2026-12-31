@@ -46,22 +46,36 @@ create table if not exists public.settings (
 );
 
 -- ============================================================================
--- Row Level Security (RLS)
--- Pengunjung umum hanya bisa BACA (SELECT).
+-- Grant Permissions & Row Level Security (RLS)
+-- Pengunjung umum (anon) hanya bisa BACA (SELECT).
 -- Hanya Admin yang sudah login (authenticated) bisa TAMBAH / EDIT / HAPUS.
 -- ============================================================================
+grant usage on schema public to anon, authenticated;
+grant select on public.packages, public.gallery, public.reviews, public.settings to anon;
+grant all on public.packages, public.gallery, public.reviews, public.settings to authenticated;
+
 alter table public.packages enable row level security;
 alter table public.gallery enable row level security;
 alter table public.reviews enable row level security;
 alter table public.settings enable row level security;
 
 -- Public Read Policies
+drop policy if exists "Public read packages" on public.packages;
+drop policy if exists "Public read gallery" on public.gallery;
+drop policy if exists "Public read reviews" on public.reviews;
+drop policy if exists "Public read settings" on public.settings;
+
 create policy "Public read packages" on public.packages for select using (true);
 create policy "Public read gallery" on public.gallery for select using (true);
 create policy "Public read reviews" on public.reviews for select using (true);
 create policy "Public read settings" on public.settings for select using (true);
 
 -- Authenticated Admin Write Policies
+drop policy if exists "Admin write packages" on public.packages;
+drop policy if exists "Admin write gallery" on public.gallery;
+drop policy if exists "Admin write reviews" on public.reviews;
+drop policy if exists "Admin write settings" on public.settings;
+
 create policy "Admin write packages" on public.packages for all to authenticated using (true) with check (true);
 create policy "Admin write gallery" on public.gallery for all to authenticated using (true) with check (true);
 create policy "Admin write reviews" on public.reviews for all to authenticated using (true) with check (true);
@@ -73,6 +87,10 @@ create policy "Admin write settings" on public.settings for all to authenticated
 insert into storage.buckets (id, name, public)
 values ('catering-images', 'catering-images', true)
 on conflict (id) do nothing;
+
+drop policy if exists "Public view catering images" on storage.objects;
+drop policy if exists "Admin upload catering images" on storage.objects;
+drop policy if exists "Admin delete catering images" on storage.objects;
 
 create policy "Public view catering images"
 on storage.objects for select

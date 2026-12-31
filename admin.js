@@ -43,6 +43,86 @@ function showDashboard(isAuthed) {
   if (adminLayout) adminLayout.hidden = !isAuthed;
 }
 
+const DEFAULT_SEED = {
+  packages: [
+    {
+      id: "pkg-1",
+      name: "MENU PAKET A",
+      category: "Nasi Box & Harian",
+      price: "Tanya Pricelist via WA",
+      active: true,
+      items: ["Nasi Putih Pulen", "Ayam Goreng Kremes / Ungkep", "Orek Tempe & Tahu", "Oseng Buncis / Sayur Segar", "Sambal Terasi & Kerupuk"],
+    },
+    {
+      id: "pkg-2",
+      name: "MENU PAKET B",
+      category: "Nasi Box & Harian",
+      price: "Tanya Pricelist via WA",
+      active: true,
+      items: ["Nasi Putih Pulen", "Ayam Bakar / Ayam Bacem", "Mie Goreng Jawa", "Lalapan Segar", "Sambal Bajak & Kerupuk"],
+    },
+    {
+      id: "pkg-3",
+      name: "SNACK PAKET HEMAT",
+      category: "Snack Box",
+      price: "Tanya Pricelist via WA",
+      active: true,
+      items: ["1 Kue Basah Manis (Kue Lumpur / Bolu Kukus)", "1 Gorengan Gurih (Risoles / Pastel)", "1 Kue Tradisional (Lemper / Nagasari)", "Air Mineral Gelas"],
+    },
+    {
+      id: "pkg-4",
+      name: "TUMPENG KUNING 10–15 PORSI",
+      category: "Tumpeng & Ingkung",
+      price: "Tanya Pricelist via WA",
+      active: true,
+      items: ["Nasi Kuning Gurih Bentuk Kerucut", "Ayam Goreng Lengkuas / Ayam Bakar", "Perkedel Kentang & Telur Balado", "Urap Sayur, Sambal & Hiasan Tampah"],
+    },
+    {
+      id: "pkg-5",
+      name: "HANTARAN PERNIKAHAN",
+      category: "Hantaran & Prasmanan",
+      price: "Mulai Rp 1 Jutaan (Full Nampan)",
+      active: true,
+      items: ["Paket Hantaran Calon Pengantin", "Isian Penuh Nampan & Tertata Cantik", "Bebas Pilih Isian Masakan / Kue", "Siap Serah Terima untuk Keluarga"],
+    },
+    {
+      id: "pkg-6",
+      name: "Senin",
+      category: "Paket Harian",
+      price: "Tanya Pricelist via WA",
+      active: true,
+      items: ["Nasi Putih Pulen", "Ayam Goreng Kremes", "Oseng Buncis Wortel", "Tempe / Tahu Bacem & Sambal"],
+    },
+  ],
+  gallery: [
+    { id: "gal-1", src: "assets/images/nasi-box-1.webp", category: "Nasi Box", caption: "Nasi Box Ayam Goreng & Buah Jeruk — Dapur Ummina" },
+    { id: "gal-2", src: "assets/images/nasi-box-4.webp", category: "Nasi Box", caption: "Nasi Box Ayam Kremes, Daun Pisang & Bihun — Dapur Ummina" },
+    { id: "gal-3", src: "assets/images/snack-box-1.webp", category: "Snack Box", caption: "Snack Box Kue Basah & Camilan — Dapur Ummina" },
+    { id: "gal-4", src: "assets/images/snack-table-1.jpg", category: "Snack Box", caption: "Prasmanan Snack, Brownies, Puding & Kue Tradisional — Dapur Ummina" },
+    { id: "gal-5", src: "assets/images/menu-tumpeng.jpg", category: "Tumpeng", caption: "Tumpeng Kuning Tradisional — Dapur Ummina" },
+    { id: "gal-6", src: "assets/images/tumpeng-ulang-tahun.jpg", category: "Tumpeng", caption: "Tumpeng Tasyakuran Ulang Tahun — Dapur Ummina" },
+    { id: "gal-7", src: "assets/images/prasmanan-1.jpg", category: "Prasmanan", caption: "Prasmanan Pernikahan & Acara Lengkap — Dapur Ummina" },
+    { id: "gal-8", src: "assets/images/prasmanan-3.jpg", category: "Prasmanan", caption: "Rendang Daging Sapi Spesial — Dapur Ummina" },
+  ],
+  reviews: [
+    { id: "rev-1", author: "Pelanggan Rapat & Kantor", area: "Area Depok, Sleman", quote: "Nasi box olahan ayam dan nasi liwetnya selalu jadi andalan kalau ada rapat di Sleman. Rasanya pas masakan rumahan, porsinya mengenyangkan." },
+    { id: "rev-2", author: "Keluarga Acara Lamaran", area: "Yogyakarta", quote: "Pesan paket hantaran pernikahan di Dapur Ummina isiannya penuh nampan, penataannya cantik, dan bisa pilih isian sesuai keinginan keluarga." },
+    { id: "rev-3", author: "Pelanggan Syukuran", area: "Area Kulon Progo", quote: "Tumpeng dan ater-ater ayamnya mantap banget untuk acara syukuran di Kulon Progo. Adminnya ramah diajak diskusi soal bujet." },
+  ],
+};
+
+async function seedDefaultData() {
+  if (!sb) return;
+  showToast("Mengisi data awal ke Supabase...");
+  await Promise.all([
+    sb.from("packages").upsert(DEFAULT_SEED.packages),
+    sb.from("gallery").upsert(DEFAULT_SEED.gallery),
+    sb.from("reviews").upsert(DEFAULT_SEED.reviews),
+  ]);
+  showToast("Data awal Dapur Ummina berhasil diisi!");
+  await loadFromSupabase();
+}
+
 async function loadFromSupabase() {
   if (!sb) {
     showToast("Gagal memuat library Supabase.");
@@ -55,6 +135,18 @@ async function loadFromSupabase() {
     sb.from("reviews").select("*").order("created_at", { ascending: false }),
     sb.from("settings").select("*").eq("id", "main").maybeSingle(),
   ]);
+
+  const banner = document.getElementById("adminInfoBanner");
+  const dbError = pkgRes.error || galRes.error || revRes.error || setRes.error;
+
+  if (dbError) {
+    showToast(`Database error: ${dbError.message}`);
+    if (banner) {
+      banner.innerHTML = `<strong>Tabel database belum siap:</strong> ${escapeHtml(dbError.message)}. Pastikan Anda sudah menjalankan isi file <code>supabase-schema.sql</code> di <strong>Supabase → SQL Editor</strong>.`;
+    }
+    renderAll();
+    return;
+  }
 
   if (pkgRes.data) state.packages = pkgRes.data;
   if (galRes.data) state.gallery = galRes.data;
@@ -69,6 +161,11 @@ async function loadFromSupabase() {
       instagram: setRes.data.instagram,
       facebook: setRes.data.facebook,
     };
+  }
+
+  if (banner && state.packages.length === 0 && state.gallery.length === 0 && state.reviews.length === 0) {
+    banner.innerHTML = `<strong>Database masih kosong:</strong> Klik tombol ini untuk langsung mengisi data awal paket, galeri, &amp; ulasan Dapur Ummina: <button type="button" class="btn btn--primary btn--sm" id="seedNowBtn" style="margin-left:8px;">Isi Data Awal Sekarang</button>`;
+    document.getElementById("seedNowBtn")?.addEventListener("click", seedDefaultData);
   }
 
   renderAll();
